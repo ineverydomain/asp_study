@@ -1,0 +1,2253 @@
+<!doctype html>
+<html lang="en">
+  <!doctype html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Adaptive Signal Processing | 7th Sem ECE (MAKAUT) Study Hub</title>
+      <!-- KaTeX for crisp LaTeX math rendering -->
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"
+      />
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+      <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+        onload="if (typeof renderMath === 'function') renderMath();"
+      ></script>
+      <style>
+        :root {
+          --bg: #f4f7fb;
+          --surface: #ffffff;
+          --sidebar-bg: #0f172a;
+          --sidebar-text: #cbd5e1;
+          --sidebar-hover: #1e293b;
+          --primary: #2563eb;
+          --primary-dark: #1d4ed8;
+          --accent: #0d9488;
+          --warning: #d97706;
+          --danger: #dc2626;
+          --text: #1e293b;
+          --muted: #64748b;
+          --border: #e2e8f0;
+          --radius: 12px;
+          --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          font-family:
+            "Segoe UI",
+            system-ui,
+            -apple-system,
+            sans-serif;
+          background: var(--bg);
+          color: var(--text);
+          display: flex;
+          min-height: 100vh;
+          line-height: 1.6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+          width: 310px;
+          background: var(--sidebar-bg);
+          color: var(--sidebar-text);
+          display: flex;
+          flex-direction: column;
+          height: 100vh;
+          position: sticky;
+          top: 0;
+          overflow-y: auto;
+          flex-shrink: 0;
+          border-right: 1px solid #1e293b;
+        }
+        .brand {
+          padding: 20px;
+          border-bottom: 1px solid #1e293b;
+          background: #0b1120;
+        }
+        .brand h1 {
+          font-size: 1.15rem;
+          color: #fff;
+          font-weight: 700;
+          letter-spacing: -0.3px;
+        }
+        .brand span {
+          display: inline-block;
+          margin-top: 4px;
+          font-size: 0.75rem;
+          background: rgba(37, 99, 235, 0.25);
+          color: #93c5fd;
+          padding: 2px 8px;
+          border-radius: 99px;
+          font-weight: 600;
+        }
+        .progress-box {
+          padding: 14px 20px;
+          border-bottom: 1px solid #1e293b;
+          font-size: 0.8rem;
+        }
+        .progress-bar {
+          height: 6px;
+          background: #1e293b;
+          border-radius: 99px;
+          margin-top: 6px;
+          overflow: hidden;
+        }
+        .progress-fill {
+          height: 100%;
+          background: linear-gradient(90deg, #3b82f6, #14b8a6);
+          width: 0%;
+          transition: width 0.3s ease;
+        }
+
+        .module-list {
+          padding: 10px 0;
+          flex: 1;
+        }
+        .module-item {
+          border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .module-btn {
+          width: 100%;
+          text-align: left;
+          background: none;
+          border: none;
+          color: #e2e8f0;
+          padding: 13px 20px;
+          font-size: 0.9rem;
+          font-weight: 600;
+          cursor: pointer;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          transition: background 0.2s;
+        }
+        .module-btn:hover {
+          background: var(--sidebar-hover);
+        }
+        .module-btn.active {
+          background: #1e293b;
+          color: #60a5fa;
+          border-left: 3px solid #3b82f6;
+        }
+        .topic-sublist {
+          display: none;
+          background: #0b1120;
+          padding: 4px 0 8px;
+        }
+        .topic-sublist.open {
+          display: block;
+        }
+        .topic-link {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          width: 100%;
+          text-align: left;
+          background: none;
+          border: none;
+          color: #94a3b8;
+          padding: 8px 20px 8px 30px;
+          font-size: 0.83rem;
+          cursor: pointer;
+          transition: all 0.15s;
+        }
+        .topic-link:hover {
+          color: #fff;
+          background: rgba(255, 255, 255, 0.04);
+        }
+        .topic-link.active {
+          color: #38bdf8;
+          font-weight: 600;
+          background: rgba(56, 189, 248, 0.08);
+        }
+        .topic-check {
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          border: 1.5px solid #475569;
+          flex-shrink: 0;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 9px;
+        }
+        .topic-link.done .topic-check {
+          background: #10b981;
+          border-color: #10b981;
+          color: #fff;
+        }
+
+        /* Main Area */
+        .main {
+          flex: 1;
+          padding: 28px 36px;
+          max-width: 1080px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .topbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-bottom: 20px;
+        }
+        .breadcrumb {
+          font-size: 0.85rem;
+          color: var(--muted);
+          font-weight: 600;
+        }
+        .nav-btns {
+          display: flex;
+          gap: 8px;
+        }
+        .btn {
+          padding: 8px 14px;
+          border-radius: 8px;
+          border: 1px solid var(--border);
+          background: var(--surface);
+          color: var(--text);
+          font-size: 0.85rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.15s;
+        }
+        .btn:hover {
+          background: #f1f5f9;
+          border-color: #cbd5e1;
+        }
+        .btn-primary {
+          background: var(--primary);
+          color: #fff;
+          border-color: var(--primary);
+        }
+        .btn-primary:hover {
+          background: var(--primary-dark);
+        }
+        .btn-success {
+          background: #059669;
+          color: #fff;
+          border-color: #059669;
+        }
+
+        .topic-header {
+          background: var(--surface);
+          padding: 24px 28px;
+          border-radius: var(--radius);
+          box-shadow: var(--shadow);
+          margin-bottom: 22px;
+          border-top: 4px solid var(--primary);
+        }
+        .topic-header h2 {
+          font-size: 1.65rem;
+          color: #0f172a;
+          margin-bottom: 10px;
+        }
+        .prereq-bar {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px;
+          margin-top: 10px;
+        }
+        .prereq-label {
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          color: var(--warning);
+          letter-spacing: 0.5px;
+        }
+        .prereq-chip {
+          font-size: 0.8rem;
+          background: #fef3c7;
+          color: #92400e;
+          border: 1px solid #fde68a;
+          padding: 3px 10px;
+          border-radius: 99px;
+          cursor: pointer;
+          font-weight: 600;
+          transition: all 0.15s;
+        }
+        .prereq-chip:hover {
+          background: #fde68a;
+        }
+
+        /* Cards */
+        .card {
+          background: var(--surface);
+          border-radius: var(--radius);
+          padding: 24px 28px;
+          box-shadow: var(--shadow);
+          margin-bottom: 22px;
+          border: 1px solid var(--border);
+        }
+        .card-title {
+          font-size: 1.15rem;
+          font-weight: 700;
+          color: #0f172a;
+          margin-bottom: 14px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding-bottom: 10px;
+          border-bottom: 1px solid var(--border);
+        }
+        .badge {
+          font-size: 0.72rem;
+          padding: 2px 8px;
+          border-radius: 6px;
+          font-weight: 700;
+          text-transform: uppercase;
+        }
+        .badge-blue {
+          background: #dbeafe;
+          color: #1e40af;
+        }
+        .badge-teal {
+          background: #ccfbf1;
+          color: #115e59;
+        }
+        .badge-purple {
+          background: #f3e8ff;
+          color: #6b21a8;
+        }
+
+        .def-box {
+          background: #f8fafc;
+          border-left: 4px solid var(--primary);
+          padding: 14px 18px;
+          border-radius: 0 8px 8px 0;
+          margin-bottom: 16px;
+        }
+        .note-box {
+          background: #f0fdfa;
+          border-left: 4px solid var(--accent);
+          padding: 14px 18px;
+          border-radius: 0 8px 8px 0;
+          margin: 14px 0;
+          font-size: 0.94rem;
+        }
+        .theory-content h4 {
+          margin: 16px 0 8px;
+          color: #0f172a;
+          font-size: 1.02rem;
+        }
+        .theory-content ul {
+          padding-left: 22px;
+          margin: 8px 0 14px;
+        }
+        .theory-content li {
+          margin-bottom: 6px;
+        }
+        .formula-block {
+          background: #f8fafc;
+          border: 1px solid #e2e8f0;
+          border-radius: 8px;
+          padding: 12px 16px;
+          margin: 12px 0;
+          overflow-x: auto;
+          text-align: center;
+        }
+
+        /* Simulation Lab */
+        .sim-controls {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 16px;
+          background: #f8fafc;
+          padding: 14px 18px;
+          border-radius: 8px;
+          border: 1px solid var(--border);
+          margin-bottom: 14px;
+          align-items: center;
+        }
+        .control-group {
+          display: flex;
+          flex-direction: column;
+          min-width: 170px;
+          flex: 1;
+        }
+        .control-group label {
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: #334155;
+          display: flex;
+          justify-content: space-between;
+          margin-bottom: 4px;
+        }
+        .control-group input[type="range"] {
+          accent-color: var(--primary);
+          cursor: pointer;
+        }
+        .control-group select {
+          padding: 5px 8px;
+          border-radius: 6px;
+          border: 1px solid #cbd5e1;
+          font-size: 0.84rem;
+          background: #fff;
+        }
+        .sim-canvas-wrap {
+          background: #0f172a;
+          border-radius: 10px;
+          padding: 12px;
+          position: relative;
+        }
+        canvas {
+          width: 100%;
+          height: 320px;
+          display: block;
+          border-radius: 6px;
+        }
+        .sim-metrics {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-top: 12px;
+        }
+        .metric-pill {
+          background: #1e293b;
+          color: #e2e8f0;
+          padding: 6px 12px;
+          border-radius: 6px;
+          font-size: 0.8rem;
+          font-family: monospace;
+        }
+        .sim-caption {
+          font-size: 0.84rem;
+          color: var(--muted);
+          margin-top: 10px;
+        }
+
+        /* PYQ Section */
+        .pyq-item {
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 16px 20px;
+          margin-bottom: 14px;
+          background: #fcfdff;
+        }
+        .pyq-meta {
+          display: flex;
+          gap: 8px;
+          margin-bottom: 8px;
+          align-items: center;
+        }
+        .year-tag {
+          background: #1e293b;
+          color: #fff;
+          font-size: 0.72rem;
+          font-weight: 700;
+          padding: 2px 8px;
+          border-radius: 4px;
+        }
+        .marks-tag {
+          background: #e0e7ff;
+          color: #3730a3;
+          font-size: 0.72rem;
+          font-weight: 700;
+          padding: 2px 8px;
+          border-radius: 4px;
+        }
+        .pyq-q {
+          font-weight: 600;
+          color: #0f172a;
+          margin-bottom: 12px;
+        }
+        .ans-toggle {
+          background: #eff6ff;
+          color: var(--primary);
+          border: 1px solid #bfdbfe;
+          padding: 6px 14px;
+          border-radius: 6px;
+          font-size: 0.82rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.15s;
+        }
+        .ans-toggle:hover {
+          background: #dbeafe;
+        }
+        .pyq-ans {
+          display: none;
+          margin-top: 12px;
+          padding: 14px 18px;
+          background: #f8fafc;
+          border-left: 3px solid #10b981;
+          border-radius: 0 8px 8px 0;
+          font-size: 0.92rem;
+        }
+        .pyq-ans.show {
+          display: block;
+        }
+
+        @media (max-width: 860px) {
+          body {
+            flex-direction: column;
+          }
+          .sidebar {
+            width: 100%;
+            height: auto;
+            position: relative;
+          }
+          .main {
+            padding: 18px;
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>Adaptive Signal Processing</h1>
+          <span>7th Sem ECE • MAKAUT Hub</span>
+        </div>
+        <div class="progress-box">
+          <div style="display: flex; justify-content: space-between">
+            <span>Study Progress</span>
+            <strong id="progress-text">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="module-list" id="module-list"></div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <div class="topbar">
+          <div class="breadcrumb" id="breadcrumb">Module 1 > Topic 1</div>
+          <div class="nav-btns">
+            <button class="btn" id="btn-prev">← Previous</button>
+            <button class="btn" id="btn-mark">✓ Mark Studied</button>
+            <button class="btn btn-primary" id="btn-next">Next →</button>
+          </div>
+        </div>
+
+        <div class="topic-header">
+          <h2 id="topic-title">Loading...</h2>
+          <div class="prereq-bar" id="prereq-bar"></div>
+        </div>
+
+        <!-- Theory Card -->
+        <section class="card">
+          <div class="card-title">
+            <span class="badge badge-blue">Concept & Math</span>
+            <span>Definition & Rigorous Explanation</span>
+          </div>
+          <div class="theory-content" id="theory-content"></div>
+        </section>
+
+        <!-- Simulation Card -->
+        <section class="card">
+          <div class="card-title">
+            <span class="badge badge-teal">Interactive Lab</span>
+            <span id="sim-title">Live Simulation</span>
+          </div>
+          <div class="sim-controls" id="sim-controls"></div>
+          <div class="sim-canvas-wrap">
+            <canvas id="sim-canvas" width="900" height="320"></canvas>
+            <div class="sim-metrics" id="sim-metrics"></div>
+          </div>
+          <p class="sim-caption" id="sim-caption"></p>
+        </section>
+
+        <!-- MAKAUT PYQ Card -->
+        <section class="card">
+          <div class="card-title">
+            <span class="badge badge-purple">Exam Prep</span>
+            <span>MAKAUT Previous Year Questions (2022–2024)</span>
+          </div>
+          <div id="pyq-container"></div>
+        </section>
+      </main>
+
+      <script>
+        /* ============================================================================
+   1. CURRICULUM DATA (ALL 6 MODULES GROUNDED IN PROVIDED NOTES + MAKAUT PYQs)
+   ============================================================================ */
+        const COURSE_DATA = [
+          {
+            id: 1,
+            title: "Module 1: Foundations & Correlation Structures",
+            topics: [
+              {
+                id: "m1t1",
+                title: "1.1 Closed-Loop Adaptive Architecture & FIR Dominance",
+                prereqs: [],
+                definition:
+                  "An <b>adaptive filter</b> is a self-designing, closed-loop computational system that continuously adjusts its impulse response weights $\\mathbf{w}[n]$ using an error feedback signal $e[n] = d[n] - y[n]$ to track non-stationary signal statistics.",
+                explanation: `
+          <h4>Canonical Closed-Loop Equations</h4>
+          <p>An order-$p$ transversal FIR adaptive filter (having $p+1$ taps) computes:</p>
+          <div class="formula-block">
+            $$y[n] = \\sum_{k=0}^{p} w_k[n]x[n-k] = \\mathbf{w}^T[n]\\mathbf{x}[n], \\qquad e[n] = d[n] - y[n], \\qquad \\mathbf{w}[n+1] = \\mathbf{w}[n] + \\Delta\\mathbf{w}[n]$$
+          </div>
+          <h4>Why FIR Filters Are Exclusively Preferred Over IIR</h4>
+          <ul>
+            <li><b>Unconditional Structural Stability:</b> All poles of an FIR filter are fixed permanently at the origin $z=0$. Adapting tap weights only moves zeros—poles can never drift outside the unit circle $|z|>1$.</li>
+            <li><b>Strictly Quadratic Convex Error Surface:</b> Because $y[n]$ is linear in $\\mathbf{w}$, the MSE surface $J(\\mathbf{w}) = \\sigma_d^2 - 2\\mathbf{w}^T\\mathbf{p} + \\mathbf{w}^T\\mathbf{R}\\mathbf{w}$ is a bowl-shaped hyper-paraboloid with a <b>single unique global minimum</b> $\\mathbf{w}_{\\text{opt}} = \\mathbf{R}^{-1}\\mathbf{p}$ and zero local minima. IIR filters create multi-modal surfaces where gradient descent gets trapped.</li>
+          </ul>
+          <div class="note-box"><b>Operational Modes:</b> Communication equalizers start in a <b>Training Phase</b> (known pilot sequence $d[n]$), then switch to a <b>Decision-Directed (Tracking) Phase</b> using hard-sliced decisions $\\hat{d}[n]$ as the reference.</div>
+        `,
+                simType: "sysid",
+                simTitle:
+                  "Live Adaptive Filter (System Identification / Echo Cancellation)",
+                simCaption:
+                  "Observe the adaptive FIR filter tracking an unknown plant in real time. Adjust step-size μ and measurement noise to see how the error e[n] converges.",
+                pyqs: [
+                  {
+                    year: "2024",
+                    marks: "5 Marks",
+                    q: "Why are FIR transversal structures almost universally preferred over IIR structures in adaptive filtering? Explain mathematically.",
+                    a: `<p>Two rigorous mathematical reasons dictate FIR dominance:</p>
+                <ol>
+                  <li><b>Guaranteed Stability:</b> An FIR transfer function $W(z) = \\sum_{k=0}^p w_k z^{-k}$ has all poles permanently locked at $z=0$. Updating $w_k[n]$ never causes pole migration outside $|z|=1$, unlike IIR adaptive filters whose feedback poles can cause unbounded divergence.</li>
+                  <li><b>Unimodal Convex MSE Surface:</b> Since $y[n] = \\mathbf{w}^T\\mathbf{x}[n]$ is linear in $\\mathbf{w}$, the Mean Square Error $J(\\mathbf{w}) = E[(d[n]-\\mathbf{w}^T\\mathbf{x}[n])^2] = \\sigma_d^2 - 2\\mathbf{w}^T\\mathbf{p} + \\mathbf{w}^T\\mathbf{R}\\mathbf{w}$ has a positive definite Hessian $\\nabla^2 J = 2\\mathbf{R} > 0$. Thus it has a single global minimum $\\mathbf{w}_{\\text{opt}} = \\mathbf{R}^{-1}\\mathbf{p}$ and no local minima.</li>
+                </ol>`,
+                  },
+                  {
+                    year: "2022",
+                    marks: "5 Marks",
+                    q: "Distinguish between the Training Phase and Decision-Directed (Tracking) Phase of an adaptive channel equalizer.",
+                    a: `<p><b>Training Phase:</b> During link startup, the transmitter sends a pre-agreed pseudo-random pilot sequence. The receiver generates a synchronized replica $d[n]$ to compute $e[n] = d[n] - y[n]$ and rapidly converge to $\\mathbf{w}_{\\text{opt}}$.</p>
+                <p><b>Decision-Directed Phase:</b> During payload transmission, $d[n]$ is unknown. The equalizer output $y[n]$ is passed through a threshold slicer to obtain $\\hat{d}[n]$. Under low BER ($\\hat{d}[n] \\approx d[n]$), the error $e[n] = \\hat{d}[n] - y[n]$ tracks slow channel variations.</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m1t2",
+                title:
+                  "1.2 Canonical Applications: ALE, Echo Cancellation, DFE & Smart Antennas",
+                prereqs: ["m1t1"],
+                definition:
+                  "Adaptive filters are classified into four physical configurations—<b>System Identification</b>, <b>Adaptive Line Enhancement (ALE)</b>, <b>Inverse Modeling (Equalization/DFE)</b>, and <b>Spatial Filtering (Smart Antennas)</b>—based on how $x[n]$ and $d[n]$ are sourced.",
+                explanation: `
+          <h4>1. Adaptive Line Enhancer (ALE)</h4>
+          <p>Extracts a narrowband sinusoid $s[n] = A\\cos(\\omega_0 n + \\phi)$ buried in broadband noise $v[n]$ without an external reference by setting $d[n]=x[n]$ and delaying the filter input by a <b>decorrelation delay</b> $\\Delta > \\tau_c$ (noise correlation time):</p>
+          <div class="formula-block">
+            $$E[v[n]v[n-\\Delta-k]] \\approx 0, \\qquad E[s[n]s[n-\\Delta-k]] = \\frac{A^2}{2}\\cos(\\omega_0(\\Delta+k)) \\neq 0$$
+          </div>
+          <h4>2. Channel Equalization & Decision Feedback Equalizer (DFE)</h4>
+          <p>A linear zero-forcing equalizer $W(z) \\approx z^{-\\Delta}/H(z)$ suffers from <b>noise enhancement</b> at spectral nulls ($|H(e^{j\\omega})|\\approx 0 \\implies |W(e^{j\\omega})|\\gg 1$). A <b>DFE</b> uses a Feedforward Filter (FFF) for precursor ISI and a Feedback Filter (FBF) driven by noise-free past hard decisions $\\hat{d}[n-m]$:</p>
+          <div class="formula-block">
+            $$y[n] = \\sum_{k=0}^{N_f-1} w_k^{(f)} x[n-k] - \\sum_{m=1}^{N_b} w_m^{(b)} \\hat{d}[n-m]$$
+          </div>
+          <h4>3. Smart Antennas (Beamforming)</h4>
+          <p>Weights $M$ antenna elements ($y[n] = \\mathbf{w}^H\\mathbf{x}[n]$) to steer the main beam toward the desired user angle $\\theta_0$ while placing deep spatial nulls at co-channel interferer angles $\\theta_k$.</p>
+        `,
+                simType: "ale",
+                simTitle: "Adaptive Line Enhancer (ALE) Simulator",
+                simCaption:
+                  "Watch the ALE extract a hidden sinusoid from heavy broadband noise! Increase the decorrelation delay Δ > 1 to decorrelate colored noise and observe the cleaned output.",
+                pyqs: [
+                  {
+                    year: "2023",
+                    marks: "10 Marks",
+                    q: "Explain the operating mechanism of an Adaptive Line Enhancer (ALE). What is the role of the decorrelation delay $\\Delta$?",
+                    a: `<p>The received signal is $x[n] = s[n] + v[n]$, where $s[n]$ is a narrowband sinusoid and $v[n]$ is broadband noise. The ALE sets $d[n] = x[n]$ and feeds $x[n-\\Delta]$ into the adaptive filter.</p>
+                <p><b>Role of $\\Delta$:</b> Broadband noise has an autocorrelation $r_v[k]$ that decays to zero for $|k|>\\tau_c$. Choosing $\\Delta > \\tau_c$ ensures $v[n]$ and $v[n-\\Delta-k]$ are uncorrelated, so the filter cannot predict the noise. Meanwhile, $s[n]$ has a non-decaying periodic autocorrelation $r_s[k] = \\frac{A^2}{2}\\cos(\\omega_0 k)$, allowing the filter to predict $s[n]$ and form a narrow bandpass filter tracking $\\omega_0$.</p>`,
+                  },
+                  {
+                    year: "2024",
+                    marks: "10 Marks",
+                    q: "What is the noise enhancement dilemma in linear equalizers? Explain how a Decision Feedback Equalizer (DFE) overcomes it.",
+                    a: `<p><b>Noise Enhancement:</b> When a channel $H(z)$ has deep spectral nulls ($|H(e^{j\\omega})|\\approx 0$), a linear equalizer $W(z) \\approx z^{-\\Delta}/H(z)$ applies massive gain $|W(e^{j\\omega})|\\gg 1$, catastrophically amplifying noise: $\\sigma_{\\text{out}}^2 = \\frac{\\sigma_v^2}{2\\pi}\\int_{-\\pi}^{\\pi}|W(e^{j\\omega})|^2 d\\omega \\gg \\sigma_v^2$.</p>
+                <p><b>DFE Solution:</b> A DFE combines a linear Feedforward Filter (FFF) for precursor ISI with a Feedback Filter (FBF) fed by past sliced decisions $\\hat{d}[n-m]$. Because $\\hat{d}[n-m]$ are discrete and noise-free (assuming correct decisions), post-cursor ISI is cancelled directly without amplifying channel noise.</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m1t3",
+                title:
+                  "1.3 WSS Processes, Ergodicity & Wiener-Khinchin PSD Theorem",
+                prereqs: ["m1t1"],
+                definition:
+                  "A process $\\{x[n]\\}$ is <b>Wide-Sense Stationary (WSS)</b> if its mean $E[x[n]]=\\mu_x$ is constant and its autocorrelation $r_x[n, n-k] = E[x[n]x^*[n-k]] = r_x[k]$ depends only on lag $k$. <b>Ergodicity</b> allows replacing ensemble averages with time averages over a single realization.",
+                explanation: `
+          <h4>Key Properties of Autocorrelation & LTI Filtering</h4>
+          <ul>
+            <li><b>Conjugate Symmetry:</b> $r_x[-k] = r_x^*[k]$ (even for real signals).</li>
+            <li><b>Maximum at Zero Lag:</b> $|r_x[k]| \\le r_x[0] = \\sigma_x^2$ (proved via Cauchy-Schwarz).</li>
+            <li><b>LTI Output Autocorrelation:</b> $r_y[k] = h[k] * h^*[-k] * r_x[k]$ and $\\Phi_y(e^{j\\omega}) = |H(e^{j\\omega})|^2 \\Phi_x(e^{j\\omega})$.</li>
+          </ul>
+          <h4>Wiener-Khinchin Theorem & Non-Negativity of PSD</h4>
+          <div class="formula-block">
+            $$\\Phi_x(e^{j\\omega}) = \\sum_{k=-\\infty}^{\\infty} r_x[k]e^{-j\\omega k} \\ge 0, \\qquad r_x[0] = \\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi} \\Phi_x(e^{j\\omega})\\,d\\omega$$
+          </div>
+          <div class="note-box"><b>Joint Gaussian Theorem:</b> Generally, Independence $\\implies$ Uncorrelatedness, but the converse is false. For <b>jointly Gaussian</b> variables, uncorrelatedness ($\\mathbf{R}$ diagonal) is strictly equivalent to statistical independence!</div>
+        `,
+                simType: "psd",
+                simTitle:
+                  "Wiener-Khinchin Autocorrelation & PSD Visualizer (AR-1 Process)",
+                simCaption:
+                  "Adjust the pole location 'a' of an AR(1) process x[n] = a·x[n-1] + v[n]. See how positive 'a' creates a low-pass PSD, negative 'a' creates a high-pass PSD, and a=0 gives flat White Noise—always strictly non-negative!",
+                pyqs: [
+                  {
+                    year: "2023",
+                    marks: "10 Marks",
+                    q: "State the Wiener-Khinchin theorem. Rigorously prove that the Power Spectral Density $\\Phi_x(e^{j\\omega})$ of any WSS process is strictly real and non-negative for all frequencies.",
+                    a: `<p><b>Wiener-Khinchin Theorem:</b> The PSD $\\Phi_x(e^{j\\omega})$ and autocorrelation $r_x[k]$ of a WSS process form a DTFT pair: $\\Phi_x(e^{j\\omega}) = \\sum_{k=-\\infty}^{\\infty} r_x[k]e^{-j\\omega k}$.</p>
+                <p><b>Proof of Non-Negativity:</b> Pass $x[n]$ through an ideal narrowband bandpass filter $H_{\\omega_0}(e^{j\\omega}) = 1$ for $|\\omega-\\omega_0| \\le \\Delta\\omega/2$ and $0$ otherwise. The output PSD is $\\Phi_y(e^{j\\omega}) = |H_{\\omega_0}(e^{j\\omega})|^2 \\Phi_x(e^{j\\omega})$. The output power is:</p>
+                <p>$$\\sigma_y^2 = E[|y[n]|^2] = \\frac{1}{2\\pi}\\int_{\\omega_0-\\Delta\\omega/2}^{\\omega_0+\\Delta\\omega/2} \\Phi_x(e^{j\\omega})d\\omega \\approx \\frac{\\Delta\\omega}{2\\pi}\\Phi_x(e^{j\\omega_0})$$</p>
+                <p>Since $\\sigma_y^2 = E[|y[n]|^2] \\ge 0$ and $\\Delta\\omega > 0$, it follows that $\\Phi_x(e^{j\\omega_0}) \\ge 0$ for all $\\omega_0 \\in [-\\pi, \\pi]$.</p>`,
+                  },
+                  {
+                    year: "2022",
+                    marks: "5 Marks",
+                    q: "Why is the Ergodic Hypothesis physically necessary in DSP hardware implementations of adaptive filters?",
+                    a: `<p>Mathematical expectation $E[x[n]]$ requires averaging over an infinite ensemble of parallel realizations at the same time instant $n$. Physical DSP hardware only receives <b>one single chronological time-series</b> $x[0], x[1], \\dots, x[n]$. Ergodicity guarantees that time averages over this single realization asymptotically equal ensemble averages, enabling real-time estimation.</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m1t4",
+                title:
+                  "1.4 Properties of Correlation Matrices & Eigenvalue Spread",
+                prereqs: ["m1t3"],
+                definition:
+                  "For an order-$p$ tap-input vector $\\mathbf{x}[n]$, the $(p+1)\\times(p+1)$ autocorrelation matrix $\\mathbf{R} = E[\\mathbf{x}[n]\\mathbf{x}^H[n]]$ is a <b>Hermitian, Toeplitz, Positive Definite</b> matrix whose eigenvalue spread $\\chi(\\mathbf{R})$ dictates the geometry of the MSE error bowl.",
+                explanation: `
+          <h4>Fundamental Properties of $\\mathbf{R}$</h4>
+          <ul>
+            <li><b>Hermitian Symmetry:</b> $\\mathbf{R}^H = \\mathbf{R}$ ($R_{ji} = R_{ij}^*$). All eigenvalues $\\lambda_i$ are strictly real, and eigenvectors for distinct eigenvalues are mutually orthogonal ($\\mathbf{R} = \\mathbf{Q}\\mathbf{\\Lambda}\\mathbf{Q}^H$).</li>
+            <li><b>Toeplitz Structure:</b> Constant along every diagonal ($R_{i,j} = r_x[j-i]$). Uniquely defined by only $p+1$ values, enabling fast $\\mathcal{O}(p^2)$ Levinson-Durbin inversion.</li>
+            <li><b>Positive Definiteness (Full-Rank Processes):</b> $\\mathbf{u}^H\\mathbf{R}\\mathbf{u} = E[|\\mathbf{u}^H\\mathbf{x}[n]|^2] > 0$ for all $\\mathbf{u}\\neq\\mathbf{0}$ (strictly positive if no sample is a deterministic linear combination of others). Guarantees all $\\lambda_i > 0$ and $\\mathbf{R}^{-1}$ exists.</li>
+            <li><b>Trace-Power Theorem:</b> $\\text{Tr}(\\mathbf{R}) = \\sum_{i=1}^{p+1}\\lambda_i = (p+1)r_x[0]$ (Total Tap Energy).</li>
+          </ul>
+          <div class="formula-block">
+            $$\\chi(\\mathbf{R}) \\triangleq \\frac{\\lambda_{\\max}}{\\lambda_{\\min}} \\ge 1$$
+          </div>
+          <p>When $\\chi(\\mathbf{R}) = 1$ (white noise), MSE contours are circular. When $\\chi(\\mathbf{R}) \\gg 1$ (colored input), contours form an elongated canyon that slows gradient descent.</p>
+        `,
+                simType: "mse_surface",
+                simTitle: "MSE Error Surface Contours & Eigenvalue Spread χ(R)",
+                simCaption:
+                  "Increase Eigenvalue Spread χ(R) to watch the circular error bowl stretch into a narrow canyon. Observe how Steepest Descent zig-zags across the steep walls (λ_max) while crawling along the valley floor (λ_min).",
+                pyqs: [
+                  {
+                    year: "2024",
+                    marks: "10 Marks",
+                    q: "Prove that the autocorrelation matrix $\\mathbf{R}$ of a full-rank WSS process is (a) Hermitian, (b) Toeplitz, and (c) strictly Positive Definite. Also prove the Trace-Power Theorem.",
+                    a: `<p><b>(a) Hermitian:</b> $\\mathbf{R}^H = (E[\\mathbf{x}\\mathbf{x}^H])^H = E[(\\mathbf{x}\\mathbf{x}^H)^H] = E[\\mathbf{x}\\mathbf{x}^H] = \\mathbf{R}$.</p>
+                <p><b>(b) Toeplitz:</b> The $(i,j)$-th entry is $E[x[n-i]x^*[n-j]] = r_x[j-i]$, which depends only on $(j-i)$, so all diagonals are constant.</p>
+                <p><b>(c) Positive Definite:</b> For any $\\mathbf{u}\\neq\\mathbf{0}$, $\\mathbf{u}^H\\mathbf{R}\\mathbf{u} = E[|\\mathbf{u}^H\\mathbf{x}[n]|^2] \\ge 0$. For a full-rank process with random innovations, $\\mathbf{u}^H\\mathbf{x}[n]\\neq 0$ with probability 1, hence $\\mathbf{u}^H\\mathbf{R}\\mathbf{u} > 0$.</p>
+                <p><b>Trace-Power:</b> $\\text{Tr}(\\mathbf{R}) = \\text{Tr}(\\mathbf{Q}\\mathbf{\\Lambda}\\mathbf{Q}^H) = \\text{Tr}(\\mathbf{\\Lambda}) = \\sum_{i=1}^{p+1}\\lambda_i$, while the diagonal sum is $(p+1)r_x[0] = (p+1)\\sigma_x^2$.</p>`,
+                  },
+                ],
+              },
+            ],
+          },
+
+          {
+            id: 2,
+            title: "Module 2: Wiener Filters, Steepest Descent & LMS",
+            topics: [
+              {
+                id: "m2t1",
+                title:
+                  "2.1 Optimal FIR Wiener Filter & Principle of Orthogonality",
+                prereqs: ["m1t4"],
+                definition:
+                  "The <b>Wiener Filter</b> finds the static optimal weight vector $\\mathbf{w}_{\\text{opt}}$ that minimizes the Mean Square Error $J(\\mathbf{w}) = E[|d[n] - \\mathbf{w}^H\\mathbf{x}[n]|^2]$, satisfied uniquely by the <b>Wiener-Hopf Equations</b>.",
+                explanation: `
+          <h4>Wiener-Hopf Equations & Minimum MSE</h4>
+          <p>Setting the gradient $\\nabla_{\\mathbf{w}} J(\\mathbf{w}) = -2\\mathbf{p} + 2\\mathbf{R}\\mathbf{w} = \\mathbf{0}$ (or complex gradient $\\nabla_{\\mathbf{w}^*}J = \\mathbf{R}\\mathbf{w}-\\mathbf{p}=\\mathbf{0}$) yields:</p>
+          <div class="formula-block">
+            $$\\mathbf{R}\\mathbf{w}_{\\text{opt}} = \\mathbf{p} \\iff \\mathbf{w}_{\\text{opt}} = \\mathbf{R}^{-1}\\mathbf{p}, \\qquad J_{\\min} = \\sigma_d^2 - \\mathbf{p}^H\\mathbf{R}^{-1}\\mathbf{p} = \\sigma_d^2 - \\mathbf{p}^H\\mathbf{w}_{\\text{opt}}$$
+          </div>
+          <h4>The Principle of Orthogonality</h4>
+          <p>The optimal estimation error $e_0[n] = d[n] - \\mathbf{w}_{\\text{opt}}^H\\mathbf{x}[n]$ is statistically orthogonal to every input tap in the delay line:</p>
+          <div class="formula-block">
+            $$E[e_0^*[n]\\mathbf{x}[n]] = \\mathbf{0} \\iff E[e_0[n]x^*[n-k]] = 0, \\quad k=0,1,\\dots,p$$
+          </div>
+        `,
+                simType: "projection",
+                simTitle: "Geometric Principle of Orthogonality Visualizer",
+                simCaption:
+                  "Drag or adjust the angle of desired vector d[n] relative to the input subspace x[n]. Notice that the error length ||e||² (MSE) is strictly minimized ONLY when e ⊥ x (90°).",
+                pyqs: [
+                  {
+                    year: "2024",
+                    marks: "10 Marks",
+                    q: "Derive the Wiener-Hopf equation for a real-valued FIR Wiener filter and obtain the expression for Minimum Mean Square Error ($J_{\\min}$). Prove the Principle of Orthogonality.",
+                    a: `<p>Expanding $J(\\mathbf{w}) = E[(d[n]-\\mathbf{w}^T\\mathbf{x}[n])^2] = \\sigma_d^2 - 2\\mathbf{w}^T\\mathbf{p} + \\mathbf{w}^T\\mathbf{R}\\mathbf{w}$.</p>
+                <p>Differentiating: $\\nabla_{\\mathbf{w}}J = -2\\mathbf{p} + 2\\mathbf{R}\\mathbf{w} = \\mathbf{0} \\implies \\mathbf{R}\\mathbf{w}_{\\text{opt}} = \\mathbf{p} \\implies \\mathbf{w}_{\\text{opt}} = \\mathbf{R}^{-1}\\mathbf{p}$.</p>
+                <p>Substituting back: $J_{\\min} = \\sigma_d^2 - 2\\mathbf{p}^T\\mathbf{R}^{-1}\\mathbf{p} + \\mathbf{p}^T\\mathbf{R}^{-1}\\mathbf{R}\\mathbf{R}^{-1}\\mathbf{p} = \\sigma_d^2 - \\mathbf{p}^T\\mathbf{R}^{-1}\\mathbf{p}$.</p>
+                <p><b>Orthogonality Proof:</b> $E[e_0[n]\\mathbf{x}[n]] = E[(d[n]-\\mathbf{w}_{\\text{opt}}^T\\mathbf{x}[n])\\mathbf{x}[n]] = \\mathbf{p} - \\mathbf{R}\\mathbf{w}_{\\text{opt}} = \\mathbf{p} - \\mathbf{p} = \\mathbf{0}$.</p>`,
+                  },
+                  {
+                    year: "2022",
+                    marks: "5 Marks",
+                    q: "In complex Wiener filtering, why is the filter output defined as $y[n] = \\mathbf{w}^H\\mathbf{x}[n]$ instead of $\\mathbf{w}^T\\mathbf{x}[n]$?",
+                    a: `<p>Using $\\mathbf{w}^H\\mathbf{x}[n] = \\sum w_k^* x[n-k]$ ensures that when applying Brandwood's complex gradient operator $\\nabla_{\\mathbf{w}^*}J = \\frac{1}{2}(\\nabla_{\\mathbf{w}_R}J + j\\nabla_{\\mathbf{w}_I}J)$, the Wiener-Hopf equation simplifies cleanly to $\\mathbf{R}\\mathbf{w}_{\\text{opt}} = \\mathbf{p}$ without conjugated weight vectors $\\mathbf{w}_{\\text{opt}}^*$.</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m2t2",
+                title: "2.2 Method of Steepest Descent & Modal Convergence",
+                prereqs: ["m2t1", "m1t4"],
+                definition:
+                  "<b>Steepest Descent</b> is a deterministic iterative algorithm that avoids $\\mathcal{O}(M^3)$ matrix inversion by stepping opposite to the exact MSE gradient at each iteration.",
+                explanation: `
+          <h4>Update Recursion & Modal Decoupling</h4>
+          <div class="formula-block">
+            $$\\mathbf{w}[n+1] = \\mathbf{w}[n] - \\frac{1}{2}\\mu\\nabla_{\\mathbf{w}}J(\\mathbf{w}[n]) = \\mathbf{w}[n] + \\mu(\\mathbf{p} - \\mathbf{R}\\mathbf{w}[n])$$
+          </div>
+          <p>Defining the weight error vector $\\mathbf{v}[n] = \\mathbf{w}[n]-\\mathbf{w}_{\\text{opt}}$ and transforming to modal coordinates $\\mathbf{v}'[n] = \\mathbf{Q}^T\\mathbf{v}[n]$ uncouples the dynamics:</p>
+          <div class="formula-block">
+            $$v'_i[n] = (1 - \\mu\\lambda_i)^n v'_i[0] \\implies \\text{Convergence iff } |1-\\mu\\lambda_i| < 1 \\iff 0 < \\mu < \\frac{2}{\\lambda_{\\max}}$$
+          </div>
+          <p>Since $\\lambda_{\\max} < \\text{Tr}(\\mathbf{R})$, a practical conservative bound is $0 < \\mu < \\frac{2}{\\text{Tr}(\\mathbf{R})}$.</p>
+        `,
+                simType: "mse_surface",
+                simTitle: "Steepest Descent vs. LMS Trajectory on MSE Surface",
+                simCaption:
+                  "Switch between Steepest Descent (smooth deterministic path) and LMS (noisy stochastic walk). Push μ near 2/λ_max to observe oscillation and divergence!",
+                pyqs: [
+                  {
+                    year: "2023",
+                    marks: "10 Marks",
+                    q: "Derive the convergence condition for the Method of Steepest Descent using spectral decomposition of $\\mathbf{R}$. Explain how eigenvalue spread affects the convergence rate.",
+                    a: `<p>From $\\mathbf{v}[n+1] = (\\mathbf{I}-\\mu\\mathbf{R})\\mathbf{v}[n]$ and $\\mathbf{R} = \\mathbf{Q}\\mathbf{\\Lambda}\\mathbf{Q}^T$, premultiplying by $\\mathbf{Q}^T$ gives $\\mathbf{v}'[n+1] = (\\mathbf{I}-\\mu\\mathbf{\\Lambda})\\mathbf{v}'[n]$, so $v'_i[n] = (1-\\mu\\lambda_i)^n v'_i[0]$.</p>
+                <p>For $\\lim_{n\\to\\infty} v'_i[n] = 0$, we need $|1-\\mu\\lambda_i|<1 \\implies 0 < \\mu < \\frac{2}{\\lambda_{\\max}}$.</p>
+                <p><b>Effect of $\\chi(\\mathbf{R})$:</b> Each mode decays with time constant $\\tau_i \\approx \\frac{1}{\\mu\\lambda_i}$. Stability limits $\\mu$ via $\\lambda_{\\max}$, so when $\\chi(\\mathbf{R}) = \\lambda_{\\max}/\\lambda_{\\min} \\gg 1$, the slowest mode $\\tau_{\\max} \\propto \\chi(\\mathbf{R})$ becomes extremely sluggish.</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m2t3",
+                title:
+                  "2.3 The LMS Algorithm, Mean-Square Stability & Misadjustment",
+                prereqs: ["m2t2"],
+                definition:
+                  "The <b>Widrow-Hoff LMS Algorithm</b> replaces exact expectations $\\mathbf{R}, \\mathbf{p}$ with instantaneous one-sample estimates $\\hat{\\mathbf{R}}[n] = \\mathbf{x}[n]\\mathbf{x}^T[n]$ and $\\hat{\\mathbf{p}}[n] = d[n]\\mathbf{x}[n]$, achieving $\\mathcal{O}(p+1)$ complexity.",
+                explanation: `
+          <h4>Canonical LMS Equations</h4>
+          <div class="formula-block">
+            $$y[n] = \\mathbf{w}^T[n]\\mathbf{x}[n], \\qquad e[n] = d[n] - y[n], \\qquad \\mathbf{w}[n+1] = \\mathbf{w}[n] + \\mu e[n]\\mathbf{x}[n]$$
+          </div>
+          <p>For complex signals: $\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\mu e^*[n]\\mathbf{x}[n]$.</p>
+          <h4>Convergence & Widrow's Misadjustment Formula</h4>
+          <ul>
+            <li><b>Convergence in the Mean:</b> Under Widrow's Independence Assumption, $E[\\boldsymbol{\\delta}[n+1]] = (\\mathbf{I}-\\mu\\mathbf{R})E[\\boldsymbol{\\delta}[n]]$, converging for $0 < \\mu < \\frac{2}{\\lambda_{\\max}}$.</li>
+            <li><b>Mean-Square Stability (Gaussian inputs):</b> Requires the stricter bound $0 < \\mu < \\frac{2}{\\text{Tr}(\\mathbf{R})}$.</li>
+            <li><b>Excess MSE & Misadjustment:</b> Because weights constantly "dance" around $\\mathbf{w}_{\\text{opt}}$, steady-state MSE is $J(\\infty) = J_{\\min} + J_{ex}(\\infty)$. Misadjustment $M \\triangleq J_{ex}(\\infty)/J_{\\min}$ is:</li>
+          </ul>
+          <div class="formula-block">
+            $$M = \\frac{\\sum_{i=1}^{p+1}\\frac{\\mu\\lambda_i}{2(1-\\mu\\lambda_i)}}{1 - \\sum_{i=1}^{p+1}\\frac{\\mu\\lambda_i}{2(1-\\mu\\lambda_i)}} \\approx \\frac{\\mu}{2}\\text{Tr}(\\mathbf{R}) \\quad (\\text{for small } \\mu)$$
+          </div>
+        `,
+                simType: "lms_compare",
+                simTitle:
+                  "LMS Learning Curves & Steady-State Misadjustment Lab",
+                simCaption:
+                  "Adjust step-size μ to witness the Fundamental Adaptive Trade-off: larger μ converges faster but increases steady-state Excess MSE (Misadjustment M ≈ μ·Tr(R)/2).",
+                pyqs: [
+                  {
+                    year: "2024",
+                    marks: "10 Marks",
+                    q: "State Widrow's Independence Assumption and explain its physical justification. Derive the condition for convergence in the mean of the LMS algorithm.",
+                    a: `<p><b>Independence Assumption:</b> The current weight vector $\\mathbf{w}[n]$ (or $\\boldsymbol{\\delta}[n]$) is assumed statistically independent of the current input vector $\\mathbf{x}[n]$ and desired response $d[n]$. Physically, for small $\\mu$, the filter weights act as a slow low-pass integrator, decoupling slow weight drift from fast input fluctuations.</p>
+                <p><b>Mean Convergence:</b> Substituting $e[n] = e_0[n] - \\mathbf{x}^T[n]\\boldsymbol{\\delta}[n]$ into $\\boldsymbol{\\delta}[n+1] = \\boldsymbol{\\delta}[n] + \\mu e[n]\\mathbf{x}[n]$ gives $\\boldsymbol{\\delta}[n+1] = (\\mathbf{I}-\\mu\\mathbf{x}[n]\\mathbf{x}^T[n])\\boldsymbol{\\delta}[n] + \\mu e_0[n]\\mathbf{x}[n]$. Taking expectations, using independence and orthogonality ($E[e_0\\mathbf{x}]=\\mathbf{0}$), gives $E[\\boldsymbol{\\delta}[n+1]] = (\\mathbf{I}-\\mu\\mathbf{R})E[\\boldsymbol{\\delta}[n]]$, which converges to $\\mathbf{0}$ iff $0 < \\mu < \\frac{2}{\\lambda_{\\max}}$.</p>`,
+                  },
+                  {
+                    year: "2023",
+                    marks: "5 Marks",
+                    q: "Define Misadjustment ($M$) in the LMS algorithm. Explain the fundamental engineering trade-off controlled by the step-size $\\mu$.",
+                    a: `<p><b>Misadjustment:</b> $M \\triangleq \\frac{J_{ex}(\\infty)}{J_{\\min}} \\approx \\frac{\\mu}{2}\\text{Tr}(\\mathbf{R})$, measuring the fractional excess MSE due to gradient noise.</p>
+                <p><b>Trade-off:</b> Small $\\mu$ yields low misadjustment (high steady-state accuracy) but large time constants $\\tau_i \\approx 1/(\\mu\\lambda_i)$ (slow convergence). Large $\\mu$ speeds up convergence and tracking but inflates $M$ and risks instability.</p>`,
+                  },
+                ],
+              },
+            ],
+          },
+
+          {
+            id: 3,
+            title: "Module 3: LMS Variants, FDAF & Sub-Band Filtering",
+            topics: [
+              {
+                id: "m3t1",
+                title:
+                  "3.1 Sign LMS Family (Sign-Sign, Signed-Regressor, Sign-Error)",
+                prereqs: ["m2t3"],
+                definition:
+                  "The <b>Sign LMS family</b> eliminates hardware multipliers in high-speed VLSI/FPGA architectures by quantizing the error $e[n]$, the regressor $\\mathbf{x}[n]$, or both using the $\\text{sgn}(\\cdot)$ nonlinearity.",
+                explanation: `
+          <h4>The Three Variants</h4>
+          <ul>
+            <li><b>Sign-Sign LMS (SSLMS):</b> $\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\mu\\,\\text{sgn}(\\mathbf{x}[n])\\,\\text{sgn}(e[n])$. If $\\mu=2^{-k}$, requires <b>zero multipliers</b> (only XNOR + bit-shift + add/sub).</li>
+            <li><b>Signed-Regressor LMS (SRLMS):</b> $\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\mu\\,\\text{sgn}(\\mathbf{x}[n])e[n]$. Requires only 1 multiplier for $\\mu e[n]$.</li>
+            <li><b>Sign-Error / Sign-Data LMS (SELMS):</b> $\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\mu\\mathbf{x}[n]\\,\\text{sgn}(e[n])$. Widely used in ITU-T G.726 ADPCM voice codecs.</li>
+          </ul>
+          <div class="note-box"><b>Performance Penalty:</b> Replacing linear gradients with $\\pm 1$ destroys gradient scaling (causing constant-velocity crawling when far from $\\mathbf{w}_{\\text{opt}}$) and introduces substantial steady-state jitter.</div>
+        `,
+                simType: "lms_compare",
+                simTitle: "LMS vs. Sign-Sign LMS vs. NLMS Learning Curve Lab",
+                simCaption:
+                  "Compare the learning curves of Standard LMS, NLMS, and Sign-Sign LMS. Notice how Sign-Sign LMS converges linearly (slower) with higher steady-state jitter in exchange for zero hardware multipliers.",
+                pyqs: [
+                  {
+                    year: "2023",
+                    marks: "5 Marks",
+                    q: "Write the weight update equations for Sign-Sign LMS, Signed-Regressor LMS, and Sign-Error LMS. Explain how Sign-Sign LMS achieves multiplier-free hardware implementation.",
+                    a: `<p>SSLMS: $\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\mu\\,\\text{sgn}(\\mathbf{x}[n])\\text{sgn}(e[n])$.<br>
+                SRLMS: $\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\mu\\,\\text{sgn}(\\mathbf{x}[n])e[n]$.<br>
+                SELMS: $\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\mu\\mathbf{x}[n]\\text{sgn}(e[n])$.</p>
+                <p><b>Hardware:</b> In SSLMS, if $\\mu = 2^{-k}$, the product $\\text{sgn}(x[n-m])\\text{sgn}(e[n]) \\in \\{+1,-1\\}$ is computed by a 2-input XNOR gate on the sign bits, controlling an add/subtract accumulator with a hardwired $k$-bit right shift—requiring zero multipliers.</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m3t2",
+                title:
+                  "3.2 Normalized LMS (NLMS) & Principle of Minimal Perturbation",
+                prereqs: ["m2t3"],
+                definition:
+                  "<b>Normalized LMS (NLMS)</b> normalizes the step-size by the instantaneous input energy $\\|\\mathbf{x}[n]\\|^2$, making stability completely independent of input signal power swings.",
+                explanation: `
+          <h4>Derivation via Principle of Minimal Perturbation</h4>
+          <p>Minimize $\\frac{1}{2}\\|\\mathbf{w}[n+1]-\\mathbf{w}[n]\\|^2$ subject to zero <i>a posteriori</i> error $d[n] - \\mathbf{w}^T[n+1]\\mathbf{x}[n] = 0$. Forming the Lagrangian $\\mathcal{L} = \\frac{1}{2}\\|\\mathbf{w}[n+1]-\\mathbf{w}[n]\\|^2 + \\lambda(d[n]-\\mathbf{w}^T[n+1]\\mathbf{x}[n])$ and adding relaxation $\\tilde{\\mu}$ and regularization $\\delta > 0$ gives:</p>
+          <div class="formula-block">
+            $$\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\frac{\\tilde{\\mu}}{\\delta + \\|\\mathbf{x}[n]\\|^2}e[n]\\mathbf{x}[n], \\qquad \\text{Stable for } 0 < \\tilde{\\mu} < 2$$
+          </div>
+          <h4>Fast Sliding-Window Energy Update</h4>
+          <p>Instead of $N$ squarings per sample, update $\\|\\mathbf{x}[n+1]\\|^2 = \\|\\mathbf{x}[n]\\|^2 + x^2[n+1] - x^2[n-N+1]$ in $\\mathcal{O}(1)$ operations!</p>
+        `,
+                simType: "lms_compare",
+                simTitle: "NLMS Robustness Under Signal Power Bursts",
+                simCaption:
+                  "Toggle 'Power Burst' ON! Watch Standard LMS spike or diverge when input power jumps 4×, while NLMS remains rock-solid because its step-size automatically scales by 1/||x[n]||².",
+                pyqs: [
+                  {
+                    year: "2024",
+                    marks: "10 Marks",
+                    q: "Derive the Normalized LMS (NLMS) algorithm rigorously using the Principle of Minimal Perturbation (Lagrange multiplier method). State its stability condition.",
+                    a: `<p><b>Problem:</b> $\\min \\frac{1}{2}\\|\\mathbf{w}[n+1]-\\mathbf{w}[n]\\|^2$ s.t. $d[n] - \\mathbf{w}^T[n+1]\\mathbf{x}[n] = 0$.</p>
+                <p><b>Lagrangian:</b> $\\mathcal{L}(\\mathbf{w}[n+1],\\lambda) = \\frac{1}{2}\\|\\mathbf{w}[n+1]-\\mathbf{w}[n]\\|^2 + \\lambda(d[n]-\\mathbf{w}^T[n+1]\\mathbf{x}[n])$.</p>
+                <p>Setting $\\nabla_{\\mathbf{w}[n+1]}\\mathcal{L} = \\mathbf{0} \\implies \\mathbf{w}[n+1] = \\mathbf{w}[n] + \\lambda\\mathbf{x}[n]$. Substituting into the constraint gives $e[n] - \\lambda\\|\\mathbf{x}[n]\\|^2 = 0 \\implies \\lambda = \\frac{e[n]}{\\|\\mathbf{x}[n]\\|^2}$.</p>
+                <p>Introducing relaxation $\\tilde{\\mu}$ and regularization $\\delta > 0$ yields $\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\frac{\\tilde{\\mu}}{\\delta + \\|\\mathbf{x}[n]\\|^2}e[n]\\mathbf{x}[n]$. Stability requires $0 < \\tilde{\\mu} < 2$, independent of $\\sigma_x^2$ and $N$.</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m3t3",
+                title:
+                  "3.3 Block LMS, Frequency-Domain (FDAF) & Sub-Band Adaptive Filters",
+                prereqs: ["m2t3", "m1t4"],
+                definition:
+                  "<b>Block LMS</b> holds weights constant over $L$ samples, enabling <b>FDAF (Overlap-Save)</b> to compute linear convolution & correlation via FFTs in $\\mathcal{O}(\\log_2 N)$ per sample. <b>Sub-Band Adaptive Filtering (SBAF)</b> splits colored signals into narrow decimated bands to whiten the spectrum.",
+                explanation: `
+          <h4>Frequency-Domain Adaptive Filter (FDAF) via Overlap-Save</h4>
+          <ul>
+            <li>Uses $2N$-point FFTs for an $N$-tap filter with block size $L=N$ to avoid circular wrap-around aliasing.</li>
+            <li><b>Constrained FDAF</b> uses <b>5 FFTs/block</b> (zero-padding the gradient to enforce linear correlation), requiring only $10\\log_2 N + 14$ ops/sample vs. $2N$ for time-domain LMS (a <b>61× speedup</b> at $N=4096$!).</li>
+            <li><b>Unconstrained FDAF</b> omits the gradient windowing, needing only <b>3 FFTs/block</b>.</li>
+          </ul>
+          <h4>Sub-Band Adaptive Filtering (SBAF)</h4>
+          <p>Splits $x[n]$ and $d[n]$ into $K$ bands via an analysis filter bank and decimates by $D \\le K$. Inside each narrow band, the PSD is nearly flat, compressing eigenvalue spread $\\chi(\\mathbf{R}_k) \\approx 1$ and reducing computation by factor $K$. Oversampling ($D < K$) prevents transition-band aliasing.</p>
+        `,
+                simType: "fdaf",
+                simTitle:
+                  "Computational Cost: Time-Domain LMS vs. FDAF & Sub-Band Whitening",
+                simCaption:
+                  "Slide Filter Length N from 16 to 4096 taps. Watch Time-Domain LMS explode linearly (2N) while FDAF stays nearly flat (10·log2(N)+14), achieving massive speedups for Acoustic Echo Cancellation!",
+                pyqs: [
+                  {
+                    year: "2022",
+                    marks: "10 Marks",
+                    q: "Explain how the Overlap-Save method is used to implement a Frequency-Domain Adaptive Filter (FDAF). Compare its computational complexity with time-domain LMS for $N=1024$.",
+                    a: `<p>In Overlap-Save FDAF ($L=N$, FFT size $2N$): (1) Concatenate $N$ old + $N$ new input samples and take $2N$-FFT $\\mathbf{U}[k]$; (2) Multiply by zero-padded weight FFT $\\mathbf{W}[k]$ and IFFT; discard first $N$ aliased samples to get valid linear output $\\mathbf{y}[k]$; (3) Form error $\\mathbf{e}[k]$, front-pad with $N$ zeros, take FFT $\\mathbf{E}[k]$; (4) Compute $\\mathbf{U}^*[k]\\mathbf{E}[k]$, IFFT, zero out the last $N$ garbage terms, FFT back, and update $\\mathbf{W}[k+1]$.</p>
+                <p><b>Complexity at $N=1024$:</b> Time LMS = $2N = 2048$ mults/sample. Constrained FDAF (5 FFTs) $\\approx 10\\log_2(1024)+14 = 114$ mults/sample ($\\approx 18\\times$ speedup).</p>`,
+                  },
+                  {
+                    year: "2024",
+                    marks: "5 Marks",
+                    q: "How does Sub-Band Adaptive Filtering accelerate convergence for colored inputs like speech? Why are oversampled filter banks ($D < K$) preferred over critical decimation ($D = K$)?",
+                    a: `<p>Each narrow sub-band filter isolates a small slice of the spectrum where the PSD is nearly flat, driving $\\chi(\\mathbf{R}_k) \\approx 1$ and eliminating slow eigen-modes.</p>
+                <p><b>Oversampling ($D < K$):</b> Practical analysis filters have finite transition bands; critical decimation ($D=K$) folds transition energy back into the passband causing uncorrectable aliasing. Oversampling creates guard bands so aliasing falls outside the passband and is removed by synthesis filters.</p>`,
+                  },
+                ],
+              },
+            ],
+          },
+
+          {
+            id: 4,
+            title: "Module 4: Signal Space Concepts & Orthogonal Projection",
+            topics: [
+              {
+                id: "m4t1",
+                title:
+                  "4.1 Vector Spaces, Linear Independence, Basis & Rank-Nullity",
+                prereqs: [],
+                definition:
+                  "A <b>Vector Space</b> $\\mathcal{V}/\\mathbb{F}$ is a set of abstract elements (sequences, waveforms, or random variables) closed under addition and scalar multiplication satisfying 8 axioms. A <b>Basis</b> is a minimal linearly independent spanning set whose size is the invariant <b>Dimension</b> $\\dim(\\mathcal{V})$.",
+                explanation: `
+          <h4>Key Theorems in Signal Processing</h4>
+          <ul>
+            <li><b>Linear Independence:</b> $\\sum c_i \\mathbf{v}_i = \\mathbf{0} \\implies c_i = 0\\,\\forall i$. Means zero redundancy in filter taps (keeps $\\mathbf{R}$ non-singular).</li>
+            <li><b>Dimension Invariance:</b> Every basis of $\\mathcal{V}$ has the exact same number of vectors. Discrete transforms (DFT, DCT, Wavelets) are simply changes of basis in $\\mathbb{C}^N$.</li>
+            <li><b>Rank-Nullity Theorem:</b> For any linear operator $T: \\mathcal{V} \\to \\mathcal{V}'$,</li>
+          </ul>
+          <div class="formula-block">
+            $$\\text{rank}(T) + \\text{nullity}(T) = \\dim(\\mathcal{V}), \\qquad \\text{where } \\text{rank}(T)=\\dim(\\mathcal{R}(T)),\\; \\text{nullity}(T)=\\dim(\\mathcal{N}(T))$$
+          </div>
+        `,
+                simType: "projection",
+                simTitle: "2D Subspace Span & Linear Independence Explorer",
+                simCaption:
+                  "Adjust the angle between basis vectors x1 and x2. Notice that when the angle hits 0° or 180°, they become linearly dependent (rank drops from 2 to 1, collapsing the plane to a line).",
+                pyqs: [
+                  {
+                    year: "2023",
+                    marks: "10 Marks",
+                    q: "State and prove the Rank-Nullity Theorem for a linear operator $T: \\mathcal{V} \\to \\mathcal{V}'$ on a finite-dimensional vector space.",
+                    a: `<p><b>Theorem:</b> $\\text{rank}(T) + \\text{nullity}(T) = \\dim(\\mathcal{V})$.</p>
+                <p><b>Proof:</b> Let $\\dim(\\mathcal{V})=n$ and $\\text{nullity}(T)=r$. Choose a basis $\\{\\boldsymbol{\\alpha}_1,\\dots,\\boldsymbol{\\alpha}_r\\}$ for $\\mathcal{N}(T)$ and extend it to a basis $\\{\\boldsymbol{\\alpha}_1,\\dots,\\boldsymbol{\\alpha}_r,\\boldsymbol{\\alpha}_{r+1},\\dots,\\boldsymbol{\\alpha}_n\\}$ of $\\mathcal{V}$. We show $S' = \\{T(\\boldsymbol{\\alpha}_{r+1}),\\dots,T(\\boldsymbol{\\alpha}_n)\\}$ is a basis for $\\mathcal{R}(T)$:</p>
+                <p>1) <i>Spans $\\mathcal{R}(T)$:</i> For any $\\mathbf{v}=\\sum_{i=1}^n c_i\\boldsymbol{\\alpha}_i$, $T(\\mathbf{v}) = \\sum_{i=r+1}^n c_i T(\\boldsymbol{\\alpha}_i)$ since $T(\\boldsymbol{\\alpha}_1)=\\dots=T(\\boldsymbol{\\alpha}_r)=\\mathbf{0}$.</p>
+                <p>2) <i>Linearly Independent:</i> If $\\sum_{i=r+1}^n d_i T(\\boldsymbol{\\alpha}_i) = \\mathbf{0}$, then $\\sum_{i=r+1}^n d_i \\boldsymbol{\\alpha}_i \\in \\mathcal{N}(T)$, so it equals $\\sum_{j=1}^r k_j\\boldsymbol{\\alpha}_j$. By basis independence, all $d_i=0$. Thus $\\text{rank}(T) = n - r$.</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m4t2",
+                title:
+                  "4.2 Inner Product Spaces, Cauchy-Schwarz & Gram-Schmidt",
+                prereqs: ["m4t1"],
+                definition:
+                  "An <b>Inner Product</b> $\\langle \\mathbf{u},\\mathbf{v}\\rangle$ introduces length $\\|\\mathbf{u}\\| = \\sqrt{\\langle\\mathbf{u},\\mathbf{u}\\rangle}$ and orthogonality ($\\langle\\mathbf{u},\\mathbf{v}\\rangle=0$). The <b>Gram-Schmidt Procedure</b> converts any linearly independent basis into an orthonormal basis sequentially.",
+                explanation: `
+          <h4>Cauchy-Schwarz Inequality</h4>
+          <div class="formula-block">
+            $$|\\langle \\mathbf{u}, \\mathbf{v} \\rangle| \\le \\|\\mathbf{u}\\|\\|\\mathbf{v}\\| \\quad (\\text{equality iff } \\mathbf{u} = c\\mathbf{v})$$
+          </div>
+          <h4>Gram-Schmidt Recursive Algorithm</h4>
+          <p>Given independent vectors $\\{\\mathbf{x}_1,\\dots,\\mathbf{x}_p\\}$, initialize $\\mathbf{q}_1 = \\mathbf{x}_1/\\|\\mathbf{x}_1\\|$. For stage $k \\ge 2$:</p>
+          <div class="formula-block">
+            $$\\tilde{\\mathbf{q}}_k = \\mathbf{x}_k - \\sum_{j=1}^{k-1} \\langle \\mathbf{x}_k, \\mathbf{q}_j \\rangle \\mathbf{q}_j, \\qquad \\mathbf{q}_k = \\frac{\\tilde{\\mathbf{q}}_k}{\\|\\tilde{\\mathbf{q}}_k\\|}$$
+          </div>
+          <p>In matrix form, this yields the <b>QR Decomposition</b> $\\mathbf{X} = \\mathbf{Q}\\mathbf{R}$ where $\\mathbf{Q}^H\\mathbf{Q} = \\mathbf{I}$ and $\\mathbf{R}$ is upper-triangular.</p>
+        `,
+                simType: "gram_schmidt",
+                simTitle:
+                  "Interactive Gram-Schmidt Orthogonalization Visualizer",
+                simCaption:
+                  "Change the angle between raw vectors x1 and x2. Watch Gram-Schmidt project x2 onto q1 and subtract it to produce the strictly perpendicular residual vector q2!",
+                pyqs: [
+                  {
+                    year: "2024",
+                    marks: "5 Marks",
+                    q: "Prove the Cauchy-Schwarz inequality $|\\langle\\mathbf{u},\\mathbf{v}\\rangle| \\le \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|$ using orthogonal projection.",
+                    a: `<p>For $\\mathbf{v}\\neq\\mathbf{0}$, let $\\hat{\\mathbf{u}} = \\frac{\\langle\\mathbf{u},\\mathbf{v}\\rangle}{\\|\\mathbf{v}\\|^2}\\mathbf{v}$ and $\\mathbf{e} = \\mathbf{u}-\\hat{\\mathbf{u}}$. By construction $\\langle\\mathbf{e},\\mathbf{v}\\rangle=0$.</p>
+                <p>By positive definiteness, $0 \\le \\|\\mathbf{e}\\|^2 = \\langle\\mathbf{u}-\\hat{\\mathbf{u}},\\mathbf{u}-\\hat{\\mathbf{u}}\\rangle = \\|\\mathbf{u}\\|^2 - \\frac{|\\langle\\mathbf{u},\\mathbf{v}\\rangle|^2}{\\|\\mathbf{v}\\|^2}$.</p>
+                <p>Multiplying by $\\|\\mathbf{v}\\|^2 > 0$ gives $|\\langle\\mathbf{u},\\mathbf{v}\\rangle|^2 \\le \\|\\mathbf{u}\\|^2\\|\\mathbf{v}\\|^2$. Taking square roots yields the inequality, with equality iff $\\mathbf{e}=\\mathbf{0}$ (collinear).</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m4t3",
+                title:
+                  "4.3 Orthogonal Projection Theorem & Order-Recursive Updating",
+                prereqs: ["m4t2"],
+                definition:
+                  "The <b>Orthogonal Projection Theorem</b> proves that the unique vector $\\hat{\\mathbf{w}} = \\mathcal{P}_{\\mathcal{W}}(\\mathbf{v}) \\in \\mathcal{W}$ minimizing $\\|\\mathbf{v}-\\mathbf{w}\\|^2$ is characterized by $(\\mathbf{v}-\\hat{\\mathbf{w}}) \\perp \\mathcal{W}$.",
+                explanation: `
+          <h4>Projection Splitting & Order-Recursive Updating</h4>
+          <p>If $\\mathcal{W} = \\mathcal{W}_1 \\oplus^\\perp \\mathcal{W}_2$ (orthogonal direct sum), projections split linearly: $\\mathcal{P}_{\\mathcal{W}}(\\mathbf{v}) = \\mathcal{P}_{\\mathcal{W}_1}(\\mathbf{v}) + \\mathcal{P}_{\\mathcal{W}_2}(\\mathbf{v})$.</p>
+          <p>When adding a new regressor $\\mathbf{x}_{k+1}$ to $\\mathcal{W}_k$, extract its orthogonal residual $\\tilde{\\mathbf{b}}_k = \\mathcal{P}_{\\mathcal{W}_k}^\\perp(\\mathbf{x}_{k+1})$ so $\\mathcal{W}_{k+1} = \\mathcal{W}_k \\oplus^\\perp \\text{span}\\{\\tilde{\\mathbf{b}}_k\\}$:</p>
+          <div class="formula-block">
+            $$\\mathcal{P}_{\\mathcal{W}_{k+1}}(\\mathbf{d}) = \\mathcal{P}_{\\mathcal{W}_k}(\\mathbf{d}) + \\frac{\\langle \\mathbf{d}, \\tilde{\\mathbf{b}}_k \\rangle}{\\|\\tilde{\\mathbf{b}}_k\\|^2}\\tilde{\\mathbf{b}}_k$$
+          </div>
+          <div class="note-box"><b>Bridge to Modules 5 & 6:</b> This single order-update equation is the mathematical engine of both <b>Lattice Filters</b> and <b>Order-Recursive RLS</b>!</div>
+        `,
+                simType: "projection",
+                simTitle: "Orthogonal Projection & Pythagorean Error Minimizer",
+                simCaption:
+                  "Move the candidate estimate w0 along the subspace line W. Watch the Pythagorean identity ||v - w0||² = ||v - ŵ||² + ||ŵ - w0||² prove visually that ŵ is the unique minimum-error approximation!",
+                pyqs: [
+                  {
+                    year: "2022",
+                    marks: "10 Marks",
+                    q: "State and prove the Orthogonal Projection Theorem (Uniqueness and Minimum Norm property). Show how projections split over an orthogonal direct sum $\\mathcal{W}_1 \\oplus^\\perp \\mathcal{W}_2$.",
+                    a: `<p><b>Uniqueness:</b> If $(\\mathbf{v}-\\hat{\\mathbf{w}}_1)\\perp\\mathcal{W}$ and $(\\mathbf{v}-\\hat{\\mathbf{w}}_2)\\perp\\mathcal{W}$, then $\\|\\hat{\\mathbf{w}}_1-\\hat{\\mathbf{w}}_2\\|^2 = \\langle(\\mathbf{v}-\\hat{\\mathbf{w}}_2)-(\\mathbf{v}-\\hat{\\mathbf{w}}_1), \\hat{\\mathbf{w}}_1-\\hat{\\mathbf{w}}_2\\rangle = 0 - 0 = 0 \\implies \\hat{\\mathbf{w}}_1 = \\hat{\\mathbf{w}}_2$.</p>
+                <p><b>Minimum Norm:</b> For any $\\mathbf{w}_0\\in\\mathcal{W}$, $\\mathbf{v}-\\mathbf{w}_0 = (\\mathbf{v}-\\hat{\\mathbf{w}}) + (\\hat{\\mathbf{w}}-\\mathbf{w}_0)$. Since the two terms are orthogonal, $\\|\\mathbf{v}-\\mathbf{w}_0\\|^2 = \\|\\mathbf{v}-\\hat{\\mathbf{w}}\\|^2 + \\|\\hat{\\mathbf{w}}-\\mathbf{w}_0\\|^2 \\ge \\|\\mathbf{v}-\\hat{\\mathbf{w}}\\|^2$.</p>
+                <p><b>Splitting:</b> If $\\mathcal{W}=\\mathcal{W}_1\\oplus^\\perp\\mathcal{W}_2$ and $\\mathbf{w}_i=\\mathcal{P}_{\\mathcal{W}_i}(\\mathbf{v})$, then for any $\\mathbf{x}_1\\in\\mathcal{W}_1$, $\\langle\\mathbf{v}-\\mathbf{w}_1-\\mathbf{w}_2,\\mathbf{x}_1\\rangle = \\langle\\mathbf{v}-\\mathbf{w}_1,\\mathbf{x}_1\\rangle - \\langle\\mathbf{w}_2,\\mathbf{x}_1\\rangle = 0 - 0 = 0$. Similarly for $\\mathbf{x}_2\\in\\mathcal{W}_2$, proving $\\mathcal{P}_{\\mathcal{W}} = \\mathcal{P}_{\\mathcal{W}_1} + \\mathcal{P}_{\\mathcal{W}_2}$.</p>`,
+                  },
+                ],
+              },
+            ],
+          },
+
+          {
+            id: 5,
+            title: "Module 5: Stochastic Lattice Filters & AR Modeling",
+            topics: [
+              {
+                id: "m5t1",
+                title:
+                  "5.1 Forward/Backward Prediction & Stochastic Lattice Recursions",
+                prereqs: ["m4t3", "m1t3"],
+                definition:
+                  "In the Hilbert space of zero-mean random variables ($\\langle x,y\\rangle = E[xy^*]$), <b>Forward Prediction</b> predicts $x[n]$ from $\\mathcal{W}_{1,p}[n]$ and <b>Backward Prediction</b> predicts $x[n-p]$ from $\\mathcal{W}_{0,p-1}[n]$. The backward errors $\\{e_0^b[n],\\dots,e_p^b[n]\\}$ form a mutually orthogonal Gram-Schmidt basis.",
+                explanation: `
+          <h4>Order-Recursive Lattice Equations</h4>
+          <p>Using $\\mathcal{W}_{1,p+1}[n] = \\mathcal{W}_{1,p}[n] \\oplus^\\perp \\text{span}\\{e_p^b[n-1]\\}$ yields the celebrated lattice recursions:</p>
+          <div class="formula-block">
+            $$e_{p+1}^f[n] = e_p^f[n] - K_{p+1}^f e_p^b[n-1], \\qquad e_{p+1}^b[n] = e_p^b[n-1] - K_{p+1}^b e_p^f[n]$$
+          </div>
+          <h4>Properties Under Wide-Sense Stationarity</h4>
+          <ul>
+            <li><b>Variance Equality:</b> $\\sigma_{p,f}^2 = \\sigma_{p,b}^2 = \\sigma_p^2$, updated via $\\sigma_{p+1}^2 = \\sigma_p^2(1 - |K_{p+1}|^2)$.</li>
+            <li><b>Conjugate Symmetry:</b> $K_{p+1}^f = \\frac{\\Delta_{p+1}}{\\sigma_p^2}$ and $K_{p+1}^b = (K_{p+1}^f)^*$ (identical for real signals).</li>
+            <li><b>Magnitude Bound:</b> By Cauchy-Schwarz, $|\\Delta_p|^2 \\le \\sigma_{p-1}^2 \\cdot \\sigma_{p-1}^2 \\implies |K_p| < 1$ for all non-deterministic processes.</li>
+          </ul>
+        `,
+                simType: "lattice",
+                simTitle:
+                  "Stochastic Lattice Stage & GAL Reflection Coefficient Tracker",
+                simCaption:
+                  "Adjust the true reflection coefficient K_p (kept inside (-1, 1)). Watch the Gradient Adaptive Lattice (GAL) converge rapidly to K_p inside the stability corridor while the all-pole AR synthesis pole stays strictly inside the unit circle!",
+                pyqs: [
+                  {
+                    year: "2024",
+                    marks: "10 Marks",
+                    q: "Derive the forward and backward order-update recursions of a stochastic lattice filter using orthogonal subspace decomposition. Prove via Cauchy-Schwarz that $|K_p| < 1$.",
+                    a: `<p>Decomposing $\\mathcal{W}_{1,p+1}[n] = \\mathcal{W}_{1,p}[n]\\oplus^\\perp\\text{span}\\{e_p^b[n-1]\\}$ and projecting $x[n]$ gives $e_{p+1}^f[n] = e_p^f[n] - \\frac{\\langle x[n], e_p^b[n-1]\\rangle}{\\|e_p^b[n-1]\\|^2}e_p^b[n-1] = e_p^f[n] - K_{p+1}^f e_p^b[n-1]$, where $K_{p+1}^f = \\Delta_{p+1}/\\sigma_{p,b}^2$. Symmetrically, $e_{p+1}^b[n] = e_p^b[n-1] - K_{p+1}^b e_p^f[n]$.</p>
+                <p><b>Proof of $|K_p|<1$:</b> By Cauchy-Schwarz, $|\\Delta_p|^2 = |\\langle e_{p-1}^f[n], e_{p-1}^b[n-1]\\rangle|^2 \\le \\sigma_{p-1,f}^2\\sigma_{p-1,b}^2 = (\\sigma_{p-1}^2)^2$. Dividing by $(\\sigma_{p-1}^2)^2$ gives $|K_p|^2 \\le 1$. For non-deterministic processes ($\\sigma_p^2 > 0$), strict inequality $|K_p| < 1$ holds.</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m5t2",
+                title:
+                  "5.2 AR Modeling, Vaidyanathan's Minimum-Phase Proof, JPE & GAL",
+                prereqs: ["m5t1"],
+                definition:
+                  "An <b>AR($p$) process</b> $x[n] + \\sum_{k=1}^p a_k x[n-k] = u[n]$ is generated by an all-pole synthesis filter $H(z) = 1/A_p(z)$. The <b>Joint Process Estimator (JPE)</b> estimates any $d[n]$ using the orthogonal backward errors, and <b>GAL</b> adapts $K_p$ stage-by-stage.",
+                explanation: `
+          <h4>Vaidyanathan's Geometric Proof of Minimum Phase</h4>
+          <p>Factor $A_p(z) = (1 - qz^{-1})C_{p-1}(z)$ and define $y[n] = C_{p-1}(z)X(z)$. Then $e_p^f[n] = y[n] - qy[n-1]$. Since $y[n-1] \\in \\mathcal{W}_{1,p}[n]$, orthogonality $\\langle e_p^f[n], y[n-1]\\rangle = 0$ gives:</p>
+          <div class="formula-block">
+            $$q = \\frac{r_{yy}[1]}{r_{yy}[0]} \\implies |q| = \\frac{|r_{yy}[1]|}{r_{yy}[0]} < 1 \\quad (\\text{by Cauchy-Schwarz})$$
+          </div>
+          <p>Thus all roots of $A_p(z)$ lie strictly inside the unit circle—guaranteeing that LPC speech synthesis filters $1/A_p(z)$ are unconditionally stable!</p>
+          <h4>Joint Process Estimator (JPE) & Normalized GAL</h4>
+          <div class="formula-block">
+            $$\\hat{d}[n] = \\sum_{k=0}^{p} k_k^d e_k^b[n], \\qquad K_{p+1}[n+1] = K_{p+1}[n] + \\frac{\\mu}{D_{p+1}[n]}\\left(e_{p+1}^f[n]e_p^b[n-1] + e_{p+1}^b[n]e_p^f[n]\\right)$$
+          </div>
+          <p>Because each lattice stage is a decoupled 1D optimization, GAL convergence is <b>completely immune to eigenvalue spread</b> $\\chi(\\mathbf{R})$.</p>
+        `,
+                simType: "lattice",
+                simTitle:
+                  "AR Stability (Minimum-Phase Pole) & GAL Adaptation Lab",
+                simCaption:
+                  "Explore how the reflection coefficient K_p maps directly to the AR filter pole inside the unit circle. Even if you change K_p mid-run, GAL tracks it independently of spectral coloring.",
+                pyqs: [
+                  {
+                    year: "2023",
+                    marks: "10 Marks",
+                    q: "Prove (using Vaidyanathan's method) that the prediction error filter $A_p(z)$ of a non-deterministic WSS process is strictly minimum phase, ensuring stability of the all-pole AR synthesis filter $1/A_p(z)$.",
+                    a: `<p>Let $q$ be any root of $A_p(z) = (1-qz^{-1})C_{p-1}(z)$. Define $y[n] = C_{p-1}(z)X(z)$, so $e_p^f[n] = y[n] - qy[n-1]$.</p>
+                <p>Since $C_{p-1}(z)$ has degree $p-1$, $y[n-1] \\in \\mathcal{W}_{1,p}[n]$. By the Principle of Orthogonality, $E[e_p^f[n]y^*[n-1]] = 0 \\implies E[(y[n]-qy[n-1])y^*[n-1]] = 0 \\implies r_{yy}[1] - qr_{yy}[0] = 0 \\implies q = \\frac{r_{yy}[1]}{r_{yy}[0]}$.</p>
+                <p>By Cauchy-Schwarz for a non-deterministic process, $|r_{yy}[1]| < r_{yy}[0] \\implies |q| < 1$. Hence all roots lie inside $|z|=1$, making $A_p(z)$ minimum phase and $1/A_p(z)$ BIBO stable.</p>`,
+                  },
+                  {
+                    year: "2022",
+                    marks: "5 Marks",
+                    q: "What are the advantages of a Joint Process Estimator (JPE) lattice filter over a standard transversal FIR filter?",
+                    a: `<p>1) <b>Complete Decoupling:</b> Regressors $e_k^b[n]$ are mutually orthogonal, so each ladder weight $k_k^d = E[d[n](e_k^b[n])^*]/\\sigma_k^2$ is computed independently.<br>
+                2) <b>Order-Recursive:</b> Increasing order from $p$ to $p+1$ requires computing only $k_{p+1}^d$ without altering prior weights.<br>
+                3) <b>Immunity to Eigenvalue Spread:</b> Effective correlation matrix is diagonal, yielding rapid convergence.</p>`,
+                  },
+                ],
+              },
+            ],
+          },
+
+          {
+            id: 6,
+            title: "Module 6: Recursive Least Squares (RLS) & Systolic QR",
+            topics: [
+              {
+                id: "m6t1",
+                title:
+                  "6.1 Deterministic Weighted Least Squares & Standard RLS Algorithm",
+                prereqs: ["m2t3", "m4t3"],
+                definition:
+                  "<b>Recursive Least Squares (RLS)</b> abandons statistical expectations to solve an exact, deterministic weighted least-squares problem over all observed history $i=0\\dots n$, converging in $\\approx 2N$ iterations regardless of $\\chi(\\mathbf{R})$.",
+                explanation: `
+          <h4>Exponentially Weighted Cost Function & Normal Equations</h4>
+          <div class="formula-block">
+            $$\\mathcal{E}[n] = \\sum_{i=0}^{n} \\lambda^{n-i}|d[i] - \\mathbf{w}^T[n]\\mathbf{x}[i]|^2 \\implies \\mathbf{\\Phi}[n]\\hat{\\mathbf{w}}[n] = \\mathbf{z}[n], \\qquad N_{\\text{eff}} \\approx \\frac{1}{1-\\lambda}$$
+          </div>
+          <h4>Matrix Inversion Lemma (Sherman-Morrison-Woodbury)</h4>
+          <p>Since $\\mathbf{\\Phi}[n] = \\lambda\\mathbf{\\Phi}[n-1] + \\mathbf{x}[n]\\mathbf{x}^T[n]$ is a rank-1 update, defining $\\mathbf{P}[n] = \\mathbf{\\Phi}^{-1}[n]$ avoids $\\mathcal{O}(N^3)$ inversion and gives the $\\mathcal{O}(N^2)$ <b>Standard RLS Algorithm</b>:</p>
+          <div class="formula-block">
+            $$\\xi[n] = d[n] - \\hat{\\mathbf{w}}^T[n-1]\\mathbf{x}[n], \\qquad \\mathbf{k}[n] = \\frac{\\mathbf{P}[n-1]\\mathbf{x}[n]}{\\lambda + \\mathbf{x}^T[n]\\mathbf{P}[n-1]\\mathbf{x}[n]}$$
+            $$\\hat{\\mathbf{w}}[n] = \\hat{\\mathbf{w}}[n-1] + \\mathbf{k}[n]\\xi[n], \\qquad \\mathbf{P}[n] = \\lambda^{-1}\\left(\\mathbf{I} - \\mathbf{k}[n]\\mathbf{x}^T[n]\\right)\\mathbf{P}[n-1]$$
+          </div>
+          <p>Initialized with $\\mathbf{P}[0] = \\delta^{-1}\\mathbf{I}_N$ (soft regularization) to overcome rank deficiency during startup ($n < N$).</p>
+        `,
+                simType: "rls",
+                simTitle:
+                  "RLS vs. LMS Convergence & Exponential Forgetting Factor λ",
+                simCaption:
+                  "Adjust forgetting factor λ (0.90 to 1.00) and eigenvalue spread χ(R). Notice how RLS converges in ~2N iterations even when χ(R)=100, while LMS crawls!",
+                pyqs: [
+                  {
+                    year: "2024",
+                    marks: "10 Marks",
+                    q: "Derive the Standard RLS transversal adaptive filter equations using the Matrix Inversion Lemma (Sherman-Morrison-Woodbury identity). Explain the role of the forgetting factor $\\lambda$ and initialization $\\mathbf{P}[0] = \\delta^{-1}\\mathbf{I}$.",
+                    a: `<p>From $\\mathbf{\\Phi}[n] = \\lambda\\mathbf{\\Phi}[n-1] + \\mathbf{x}[n]\\mathbf{x}^T[n]$, apply $(\\mathbf{A}+\\mathbf{B}\\mathbf{C}\\mathbf{D})^{-1} = \\mathbf{A}^{-1} - \\mathbf{A}^{-1}\\mathbf{B}(\\mathbf{C}^{-1}+\\mathbf{D}\\mathbf{A}^{-1}\\mathbf{B})^{-1}\\mathbf{D}\\mathbf{A}^{-1}$ with $\\mathbf{A}=\\lambda\\mathbf{\\Phi}[n-1]$, $\\mathbf{B}=\\mathbf{x}[n]$, $\\mathbf{C}=1$, $\\mathbf{D}=\\mathbf{x}^T[n]$.</p>
+                <p>This yields $\\mathbf{P}[n] = \\lambda^{-1}\\mathbf{P}[n-1] - \\lambda^{-1}\\frac{\\mathbf{P}[n-1]\\mathbf{x}[n]\\mathbf{x}^T[n]\\mathbf{P}[n-1]}{\\lambda + \\mathbf{x}^T[n]\\mathbf{P}[n-1]\\mathbf{x}[n]}$. Defining Kalman gain $\\mathbf{k}[n] = \\mathbf{P}[n]\\mathbf{x}[n] = \\frac{\\mathbf{P}[n-1]\\mathbf{x}[n]}{\\lambda+\\mathbf{x}^T[n]\\mathbf{P}[n-1]\\mathbf{x}[n]}$ simplifies the update to $\\mathbf{P}[n] = \\lambda^{-1}(\\mathbf{I}-\\mathbf{k}[n]\\mathbf{x}^T[n])\\mathbf{P}[n-1]$ and $\\hat{\\mathbf{w}}[n] = \\hat{\\mathbf{w}}[n-1] + \\mathbf{k}[n]\\xi[n]$.</p>
+                <p><b>Role of $\\lambda$:</b> Discounts old data with memory $N_{\\text{eff}}\\approx 1/(1-\\lambda)$ for tracking non-stationary systems. <b>Role of $\\delta$:</b> Guarantees $\\mathbf{\\Phi}[n]$ is invertible during startup ($n < N$).</p>`,
+                  },
+                ],
+              },
+              {
+                id: "m6t2",
+                title:
+                  "6.2 RLS Lattice, APA, QR Decomposition & McWhirter Systolic Array",
+                prereqs: ["m6t1", "m5t1"],
+                definition:
+                  "To eliminate the $\\mathcal{O}(N^2)$ cost and finite-precision divergence of standard RLS, <b>RLS Lattice</b> uses pinning-vector geometry for $\\mathcal{O}(N)$ complexity, while <b>QR-RLS (McWhirter Systolic Array)</b> uses Givens rotations to halve the condition number $\\chi(\\mathbf{R}) = \\sqrt{\\chi(\\mathbf{\\Phi})}$.",
+                explanation: `
+          <h4>1. RLS Lattice & Pinning Vector $\\boldsymbol{\\pi}_n$</h4>
+          <p>The pinning vector $\\boldsymbol{\\pi}_n = [0,\\dots,0,1]^T$ extracts the latest sample. Its orthogonal projection error squared defines the <b>angle parameter</b> $\\gamma_p[n] = \\|\\mathcal{P}_{\\mathcal{W}_n}^\\perp\\boldsymbol{\\pi}_n\\|^2 = \\cos^2\\theta_p[n] \\in (0,1]$, converting <i>a priori</i> to <i>a posteriori</i> error: $e_p[n] = \\gamma_p[n]\\xi_p[n]$. Achieves exact RLS in $\\mathcal{O}(N)$ operations!</p>
+          <h4>2. Affine Projection Algorithm (APA)</h4>
+          <p>Bridges NLMS ($K=1$) and RLS ($K=N$) by projecting onto the intersection of the $K$ most recent hyperplanes in $\\mathcal{O}(K^2 N)$ operations.</p>
+          <h4>3. QR-RLS & McWhirter Systolic Array</h4>
+          <p>Applies unitary Givens rotations $\\mathbf{G}_i$ to triangularize the weighted data matrix into upper-triangular $\\mathbf{R}[n]$:</p>
+          <div class="formula-block">
+            $$\\begin{bmatrix} c & s \\\\ -s & c \\end{bmatrix}\\begin{bmatrix} r_{ii} \\\\ x_i \\end{bmatrix} = \\begin{bmatrix} \\sqrt{r_{ii}^2 + x_i^2} \\\\ 0 \\end{bmatrix}, \\qquad e[n] = v[n]\\prod_{i=1}^{N} c_i[n]$$
+          </div>
+          <div class="note-box"><b>McWhirter's Breakthrough:</b> The systolic array extracts the exact <i>a posteriori</i> residual $e[n]$ directly at the bottom cell without back-substitution or storing $\\hat{\\mathbf{w}}[n]$, and is unconditionally stable in 16-bit fixed-point hardware!</div>
+        `,
+                simType: "givens",
+                simTitle:
+                  "Givens Rotation Annihilator & QR Condition Number Lab",
+                simCaption:
+                  "Adjust stored diagonal entry r_ii and incoming sample x_i. Watch the planar Givens rotation annihilate x_i to exact zero while preserving Euclidean energy (r'² = r² + x²).",
+                pyqs: [
+                  {
+                    year: "2023",
+                    marks: "10 Marks",
+                    q: "Why does Standard Transversal RLS suffer from finite-precision instability? Explain how QR-RLS using Givens rotations and the McWhirter Systolic Array resolves this.",
+                    a: `<p><b>Standard RLS Instability:</b> Round-off errors accumulate in the matrix subtraction $\\mathbf{P}[n] = \\lambda^{-1}(\\mathbf{P}[n-1] - \\mathbf{k}\\mathbf{x}^T\\mathbf{P}[n-1])$, causing $\\mathbf{P}[n]$ to lose symmetry and positive definiteness, leading to weight explosion.</p>
+                <p><b>QR-RLS Solution:</b> Operates directly on the weighted data matrix $\\tilde{\\mathbf{X}}_n$ rather than $\\mathbf{\\Phi} = \\tilde{\\mathbf{X}}_n^T\\tilde{\\mathbf{X}}_n$, halving the dynamic range: $\\chi(\\mathbf{R}[n]) = \\sqrt{\\chi(\\mathbf{\\Phi}[n])}$. Planar Givens rotations are orthogonal (norm-preserving), preventing error amplification.</p>
+                <p><b>McWhirter Array:</b> A triangular array of $N(N+1)/2$ cells directly outputs $e[n] = v[n]\\prod_{i=1}^N c_i[n]$ without back-substitution.</p>`,
+                  },
+                  {
+                    year: "2022",
+                    marks: "5 Marks",
+                    q: "Explain the Affine Projection Algorithm (APA) and show how it bridges NLMS and RLS.",
+                    a: `<p>APA of order $K$ projects $\\mathbf{w}[n+1]$ onto the intersection of the $K$ most recent hyperplanes $\\mathbf{X}_K^T[n]\\mathbf{w}[n+1] = \\mathbf{d}_K[n]$, giving $\\mathbf{w}[n+1] = \\mathbf{w}[n] + \\mu\\mathbf{X}_K[n](\\mathbf{X}_K^T[n]\\mathbf{X}_K[n] + \\delta\\mathbf{I}_K)^{-1}\\mathbf{e}_K[n]$.</p>
+                <p>For $K=1$, it reduces identically to NLMS. As $K\\to N$, its convergence speed approaches RLS, while costing only $\\mathcal{O}(K^2 N)$ when $K\\ll N$.</p>`,
+                  },
+                ],
+              },
+            ],
+          },
+        ];
+
+        /* ============================================================================
+   2. APP STATE & NAVIGATION ENGINE
+   ============================================================================ */
+        let flatTopics = [];
+        COURSE_DATA.forEach((m) =>
+          m.topics.forEach((t) =>
+            flatTopics.push({ moduleId: m.id, moduleTitle: m.title, ...t }),
+          ),
+        );
+
+        let currentTopicId = flatTopics[0].id;
+        let studiedSet = new Set(
+          JSON.parse(localStorage.getItem("asp_studied") || "[]"),
+        );
+        let activeSimCleanup = null;
+
+        function renderSidebar() {
+          const container = document.getElementById("module-list");
+          container.innerHTML = "";
+          const activeTopic = flatTopics.find((t) => t.id === currentTopicId);
+
+          COURSE_DATA.forEach((mod) => {
+            const isModOpen = mod.id === activeTopic.moduleId;
+            const item = document.createElement("div");
+            item.className = "module-item";
+
+            const btn = document.createElement("button");
+            btn.className = "module-btn" + (isModOpen ? " active" : "");
+            btn.innerHTML = `<span>${mod.title}</span><span>${isModOpen ? "▾" : "▸"}</span>`;
+            btn.onclick = () => {
+              loadTopic(mod.topics[0].id);
+            };
+
+            const sublist = document.createElement("div");
+            sublist.className = "topic-sublist" + (isModOpen ? " open" : "");
+
+            mod.topics.forEach((t) => {
+              const tBtn = document.createElement("button");
+              const isDone = studiedSet.has(t.id);
+              tBtn.className =
+                "topic-link" +
+                (t.id === currentTopicId ? " active" : "") +
+                (isDone ? " done" : "");
+              tBtn.innerHTML = `<span class="topic-check">${isDone ? "✓" : ""}</span><span>${t.title}</span>`;
+              tBtn.onclick = () => loadTopic(t.id);
+              sublist.appendChild(tBtn);
+            });
+
+            item.appendChild(btn);
+            item.appendChild(sublist);
+            container.appendChild(item);
+          });
+
+          const pct = Math.round((studiedSet.size / flatTopics.length) * 100);
+          document.getElementById("progress-text").textContent =
+            `${pct}% (${studiedSet.size}/${flatTopics.length})`;
+          document.getElementById("progress-fill").style.width = pct + "%";
+        }
+
+        function loadTopic(topicId) {
+          currentTopicId = topicId;
+          const idx = flatTopics.findIndex((t) => t.id === topicId);
+          const topic = flatTopics[idx];
+
+          document.getElementById("breadcrumb").textContent =
+            `${topic.moduleTitle}  ›  ${topic.title}`;
+          document.getElementById("topic-title").textContent = topic.title;
+
+          // Prerequisites
+          const preBar = document.getElementById("prereq-bar");
+          if (topic.prereqs && topic.prereqs.length > 0) {
+            preBar.innerHTML = `<span class="prereq-label">Prerequisites to study first:</span>`;
+            topic.prereqs.forEach((pid) => {
+              const pTopic = flatTopics.find((x) => x.id === pid);
+              if (pTopic) {
+                const chip = document.createElement("button");
+                chip.className = "prereq-chip";
+                chip.textContent = "↩ " + pTopic.title;
+                chip.onclick = () => loadTopic(pid);
+                preBar.appendChild(chip);
+              }
+            });
+          } else {
+            preBar.innerHTML = `<span class="prereq-label" style="color:#059669;">✓ Foundational Topic (No prior ASP topic required)</span>`;
+          }
+
+          // Theory
+          document.getElementById("theory-content").innerHTML = `
+    <div class="def-box"><strong>Definition:</strong> ${topic.definition}</div>
+    ${topic.explanation}
+  `;
+
+          // Navigation buttons
+          document.getElementById("btn-prev").disabled = idx === 0;
+          document.getElementById("btn-next").disabled =
+            idx === flatTopics.length - 1;
+          const markBtn = document.getElementById("btn-mark");
+          if (studiedSet.has(topicId)) {
+            markBtn.textContent = "✓ Studied";
+            markBtn.className = "btn btn-success";
+          } else {
+            markBtn.textContent = "○ Mark Studied";
+            markBtn.className = "btn";
+          }
+
+          // PYQs
+          const pyqBox = document.getElementById("pyq-container");
+          pyqBox.innerHTML = "";
+          topic.pyqs.forEach((p, i) => {
+            const div = document.createElement("div");
+            div.className = "pyq-item";
+            div.innerHTML = `
+      <div class="pyq-meta">
+        <span class="year-tag">MAKAUT ${p.year}</span>
+        <span class="marks-tag">${p.marks}</span>
+      </div>
+      <div class="pyq-q">Q${i + 1}. ${p.q}</div>
+      <button class="ans-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="pyq-ans">${p.a}</div>
+    `;
+            pyqBox.appendChild(div);
+          });
+
+          // Simulation
+          document.getElementById("sim-title").textContent = topic.simTitle;
+          document.getElementById("sim-caption").textContent = topic.simCaption;
+          initSimulation(topic.simType);
+
+          renderSidebar();
+          renderMath();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleAnswer(btn) {
+          const ans = btn.nextElementSibling;
+          const isShown = ans.classList.toggle("show");
+          btn.textContent = isShown ? "Hide Answer" : "Show Answer";
+          if (isShown) renderMath();
+        }
+
+        function renderMath() {
+          if (window.renderMathInElement) {
+            renderMathInElement(document.body, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false },
+              ],
+              throwOnError: false,
+            });
+          }
+        }
+
+        document.getElementById("btn-prev").onclick = () => {
+          const idx = flatTopics.findIndex((t) => t.id === currentTopicId);
+          if (idx > 0) loadTopic(flatTopics[idx - 1].id);
+        };
+        document.getElementById("btn-next").onclick = () => {
+          const idx = flatTopics.findIndex((t) => t.id === currentTopicId);
+          if (idx < flatTopics.length - 1) loadTopic(flatTopics[idx + 1].id);
+        };
+        document.getElementById("btn-mark").onclick = () => {
+          if (studiedSet.has(currentTopicId)) studiedSet.delete(currentTopicId);
+          else studiedSet.add(currentTopicId);
+          localStorage.setItem("asp_studied", JSON.stringify([...studiedSet]));
+          loadTopic(currentTopicId);
+        };
+
+        /* ============================================================================
+   3. INTERACTIVE SIMULATION ENGINE (8 REAL-TIME DSP SIMULATORS)
+   ============================================================================ */
+        function randn() {
+          let u = 0,
+            v = 0;
+          while (u === 0) u = Math.random();
+          while (v === 0) v = Math.random();
+          return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+        }
+
+        function initSimulation(type) {
+          if (activeSimCleanup) {
+            activeSimCleanup();
+            activeSimCleanup = null;
+          }
+          const controls = document.getElementById("sim-controls");
+          const metrics = document.getElementById("sim-metrics");
+          const canvas = document.getElementById("sim-canvas");
+          const ctx = canvas.getContext("2d");
+          controls.innerHTML = "";
+          metrics.innerHTML = "";
+
+          const clearBg = () => {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          };
+
+          // --- SIM 1: System Identification (Mod 1.1) ---
+          if (type === "sysid") {
+            controls.innerHTML = `
+      <div class="control-group"><label>Step-Size μ <span id="v-mu">0.05</span></label><input id="s-mu" type="range" min="0.005" max="0.25" step="0.005" value="0.05"></div>
+      <div class="control-group"><label>Noise σ_v <span id="v-nv">0.15</span></label><input id="s-nv" type="range" min="0" max="0.8" step="0.05" value="0.15"></div>
+      <button class="btn btn-primary" id="s-run">↻ Re-run</button>
+    `;
+            const run = () => {
+              const mu = parseFloat(document.getElementById("s-mu").value);
+              const nv = parseFloat(document.getElementById("s-nv").value);
+              document.getElementById("v-mu").textContent = mu.toFixed(3);
+              document.getElementById("v-nv").textContent = nv.toFixed(2);
+              const h = [0.8, -0.5, 0.3, -0.15];
+              const N = 220;
+              let w = [0, 0, 0, 0],
+                xbuf = [0, 0, 0, 0];
+              let dArr = [],
+                yArr = [],
+                eArr = [];
+              for (let n = 0; n < N; n++) {
+                xbuf.unshift(randn());
+                xbuf.pop();
+                let d =
+                  h.reduce((s, v, i) => s + v * xbuf[i], 0) + nv * randn();
+                let y = w.reduce((s, v, i) => s + v * xbuf[i], 0);
+                let e = d - y;
+                for (let i = 0; i < 4; i++) w[i] += mu * e * xbuf[i];
+                dArr.push(d);
+                yArr.push(y);
+                eArr.push(e * e);
+              }
+              clearBg();
+              // Draw squared error curve
+              ctx.strokeStyle = "#334155";
+              ctx.beginPath();
+              ctx.moveTo(40, 280);
+              ctx.lineTo(880, 280);
+              ctx.stroke();
+              ctx.strokeStyle = "#38bdf8";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              for (let n = 0; n < N; n++) {
+                const px = 40 + (n / N) * 840;
+                const py = 280 - Math.min(240, eArr[n] * 140);
+                n === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+              }
+              ctx.stroke();
+              ctx.fillStyle = "#e2e8f0";
+              ctx.font = "13px monospace";
+              ctx.fillText(
+                "Squared Error e²[n] vs. Iteration n (Plant h = [0.8, -0.5, 0.3, -0.15])",
+                45,
+                25,
+              );
+              metrics.innerHTML = `
+        <span class="metric-pill">True h: [0.80, -0.50, 0.30, -0.15]</span>
+        <span class="metric-pill">Learned w[220]: [${w.map((v) => v.toFixed(2)).join(", ")}]</span>
+      `;
+            };
+            controls
+              .querySelectorAll("input")
+              .forEach((el) => (el.oninput = run));
+            document.getElementById("s-run").onclick = run;
+            run();
+          }
+
+          // --- SIM 2: Adaptive Line Enhancer (Mod 1.2) ---
+          else if (type === "ale") {
+            controls.innerHTML = `
+      <div class="control-group"><label>Decorrelation Delay Δ <span id="v-del">4</span></label><input id="s-del" type="range" min="1" max="12" step="1" value="4"></div>
+      <div class="control-group"><label>Noise Level <span id="v-an">0.9</span></label><input id="s-an" type="range" min="0.1" max="1.8" step="0.1" value="0.9"></div>
+      <button class="btn btn-primary" id="s-run">↻ Re-run</button>
+    `;
+            const run = () => {
+              const del = parseInt(document.getElementById("s-del").value);
+              const nl = parseFloat(document.getElementById("s-an").value);
+              document.getElementById("v-del").textContent = del;
+              document.getElementById("v-an").textContent = nl.toFixed(1);
+              const N = 300,
+                P = 12,
+                mu = 0.008;
+              let x = [],
+                s = [],
+                y = new Array(N).fill(0),
+                w = new Array(P).fill(0);
+              for (let n = 0; n < N; n++) {
+                s.push(Math.sin(0.22 * n));
+                x.push(s[n] + nl * randn());
+              }
+              for (let n = P + del; n < N; n++) {
+                let out = 0;
+                for (let k = 0; k < P; k++) out += w[k] * x[n - del - k];
+                y[n] = out;
+                let e = x[n] - out;
+                for (let k = 0; k < P; k++) w[k] += mu * e * x[n - del - k];
+              }
+              clearBg();
+              const plot = (arr, color, yOff, scale, label) => {
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                for (let n = 120; n < N; n++) {
+                  const px = 40 + ((n - 120) / (N - 120)) * 840;
+                  const py = yOff - arr[n] * scale;
+                  n === 120 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+                ctx.fillStyle = color;
+                ctx.font = "12px monospace";
+                ctx.fillText(label, 45, yOff - 55);
+              };
+              plot(x, "#64748b", 95, 25, "Noisy Input x[n] = s[n] + v[n]");
+              plot(
+                s,
+                "#22c55e",
+                230,
+                45,
+                "True Sinusoid s[n] (Green) vs. ALE Output y[n] (Cyan)",
+              );
+              plot(y, "#38bdf8", 230, 45, "");
+              metrics.innerHTML = `<span class="metric-pill">Delay Δ = ${del} samples</span><span class="metric-pill">Filter Taps = ${P}</span><span class="metric-pill">Noise σ = ${nl}</span>`;
+            };
+            controls
+              .querySelectorAll("input")
+              .forEach((el) => (el.oninput = run));
+            document.getElementById("s-run").onclick = run;
+            run();
+          }
+
+          // --- SIM 3: Wiener-Khinchin PSD (Mod 1.3) ---
+          else if (type === "psd") {
+            controls.innerHTML = `
+      <div class="control-group"><label>AR(1) Pole 'a' <span id="v-a">0.70</span></label><input id="s-a" type="range" min="-0.85" max="0.85" step="0.05" value="0.70"></div>
+      <div class="control-group"><label>White Noise Variance σ² <span id="v-s2">1.0</span></label><input id="s-s2" type="range" min="0.2" max="2.5" step="0.1" value="1.0"></div>
+    `;
+            const run = () => {
+              const a = parseFloat(document.getElementById("s-a").value);
+              const s2 = parseFloat(document.getElementById("s-s2").value);
+              document.getElementById("v-a").textContent = a.toFixed(2);
+              document.getElementById("v-s2").textContent = s2.toFixed(1);
+              clearBg();
+              // Left: Autocorrelation r_x[k] = (s2/(1-a^2)) * a^|k|
+              const r0 = s2 / (1 - a * a);
+              ctx.fillStyle = "#e2e8f0";
+              ctx.font = "13px monospace";
+              ctx.fillText("Autocorrelation r_x[k]", 140, 24);
+              ctx.fillText("Wiener-Khinchin PSD Φ_x(e^jω) ≥ 0", 560, 24);
+              ctx.strokeStyle = "#334155";
+              ctx.beginPath();
+              ctx.moveTo(30, 200);
+              ctx.lineTo(420, 200);
+              ctx.moveTo(470, 280);
+              ctx.lineTo(870, 280);
+              ctx.stroke();
+
+              for (let k = -8; k <= 8; k++) {
+                const rk = r0 * Math.pow(a, Math.abs(k));
+                const px = 225 + k * 22;
+                const py = 200 - (rk / Math.max(r0, 1)) * 120;
+                ctx.strokeStyle = "#38bdf8";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(px, 200);
+                ctx.lineTo(px, py);
+                ctx.stroke();
+                ctx.fillStyle = "#38bdf8";
+                ctx.beginPath();
+                ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              // Right: PSD = s2 / (1 + a^2 - 2a cos(w))
+              ctx.strokeStyle = "#10b981";
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              let maxP = s2 / Math.pow(1 - Math.abs(a), 2);
+              for (let i = 0; i <= 200; i++) {
+                const w = -Math.PI + (i / 200) * 2 * Math.PI;
+                const psd = s2 / (1 + a * a - 2 * a * Math.cos(w));
+                const px = 470 + (i / 200) * 400;
+                const py = 280 - (psd / Math.max(maxP, 1)) * 210;
+                i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+              }
+              ctx.stroke();
+              const typeStr =
+                Math.abs(a) < 0.05
+                  ? "White Noise (Flat)"
+                  : a > 0
+                    ? "Low-Pass Colored"
+                    : "High-Pass Colored";
+              metrics.innerHTML = `<span class="metric-pill">r_x[0] (Power) = ${r0.toFixed(2)}</span><span class="metric-pill">Spectrum: ${typeStr}</span><span class="metric-pill">min Φ(ω) = ${(s2 / Math.pow(1 + Math.abs(a), 2)).toFixed(2)} ≥ 0</span>`;
+            };
+            controls
+              .querySelectorAll("input")
+              .forEach((el) => (el.oninput = run));
+            run();
+          }
+
+          // --- SIM 4: MSE Surface & Steepest Descent vs LMS (Mod 1.4 & Mod 2.2) ---
+          else if (type === "mse_surface") {
+            controls.innerHTML = `
+      <div class="control-group"><label>Eigenvalue Spread χ(R) <span id="v-chi">8</span></label><input id="s-chi" type="range" min="1" max="20" step="1" value="8"></div>
+      <div class="control-group"><label>Step-Size μ <span id="v-msu">0.12</span></label><input id="s-msu" type="range" min="0.02" max="0.28" step="0.01" value="0.12"></div>
+      <div class="control-group"><label>Algorithm</label><select id="s-alg"><option value="sd">Steepest Descent (Deterministic)</option><option value="lms">LMS (Stochastic Walk)</option></select></div>
+    `;
+            const run = () => {
+              const chi = parseFloat(document.getElementById("s-chi").value);
+              const mu = parseFloat(document.getElementById("s-msu").value);
+              const alg = document.getElementById("s-alg").value;
+              document.getElementById("v-chi").textContent = chi;
+              document.getElementById("v-msu").textContent = mu.toFixed(2);
+              const lmin = 1.0,
+                lmax = chi;
+              const cx = 450,
+                cy = 160;
+              clearBg();
+              // Draw elliptical contours
+              [1, 3, 7, 14, 25].forEach((lvl) => {
+                ctx.strokeStyle = "#334155";
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.ellipse(
+                  cx,
+                  cy,
+                  Math.sqrt(lvl / lmin) * 65,
+                  Math.sqrt(lvl / lmax) * 65,
+                  0,
+                  0,
+                  Math.PI * 2,
+                );
+                ctx.stroke();
+              });
+              // Center star (w_opt)
+              ctx.fillStyle = "#facc15";
+              ctx.beginPath();
+              ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillText("w_opt", cx + 8, cy - 6);
+
+              // Trajectory
+              let v1 = -2.2,
+                v2 = 1.4;
+              ctx.strokeStyle = alg === "sd" ? "#38bdf8" : "#f43f5e";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(cx + v1 * 90, cy - v2 * 90);
+              let diverged = false;
+              for (let n = 0; n < 45; n++) {
+                const noise1 = alg === "lms" ? 0.14 * randn() : 0;
+                const noise2 = alg === "lms" ? 0.14 * randn() : 0;
+                v1 = (1 - mu * lmin) * v1 + mu * noise1;
+                v2 = (1 - mu * lmax) * v2 + mu * noise2;
+                if (Math.abs(v2) > 4) {
+                  diverged = true;
+                  break;
+                }
+                ctx.lineTo(cx + v1 * 90, cy - v2 * 90);
+              }
+              ctx.stroke();
+              const maxStable = (2 / lmax).toFixed(3);
+              metrics.innerHTML = `
+        <span class="metric-pill">λ_max = ${lmax}, λ_min = 1</span>
+        <span class="metric-pill">Stability Limit 2/λ_max = ${maxStable}</span>
+        <span class="metric-pill" style="color:${diverged ? "#f87171" : "#34d399"}">${diverged ? "⚠ DIVERGED (μ > 2/λ_max)" : "✓ CONVERGING"}</span>
+      `;
+            };
+            controls
+              .querySelectorAll("input, select")
+              .forEach((el) => (el.oninput = run));
+            run();
+          }
+
+          // --- SIM 5: LMS vs NLMS vs Sign-Sign LMS (Mod 2.3, 3.1, 3.2) ---
+          else if (type === "lms_compare") {
+            controls.innerHTML = `
+      <div class="control-group"><label>Step-Size μ <span id="v-lmu">0.03</span></label><input id="s-lmu" type="range" min="0.005" max="0.08" step="0.005" value="0.03"></div>
+      <div class="control-group"><label>Power Burst at n=150</label><select id="s-burst"><option value="1">OFF (Stationary)</option><option value="3.5">ON (3.5× Power Surge)</option></select></div>
+      <button class="btn btn-primary" id="s-run">↻ Re-run Ensemble</button>
+    `;
+            const run = () => {
+              const mu = parseFloat(document.getElementById("s-lmu").value);
+              const burst = parseFloat(
+                document.getElementById("s-burst").value,
+              );
+              document.getElementById("v-lmu").textContent = mu.toFixed(3);
+              const N = 300,
+                trials = 25,
+                h = [0.9, -0.6, 0.4, -0.2];
+              let mseL = new Array(N).fill(0),
+                mseN = new Array(N).fill(0),
+                mseS = new Array(N).fill(0);
+              for (let t = 0; t < trials; t++) {
+                let wL = [0, 0, 0, 0],
+                  wN = [0, 0, 0, 0],
+                  wS = [0, 0, 0, 0],
+                  x = [0, 0, 0, 0];
+                for (let n = 0; n < N; n++) {
+                  const amp = n >= 150 && n <= 185 ? burst : 1.0;
+                  x.unshift(amp * randn());
+                  x.pop();
+                  const d =
+                    h.reduce((s, v, i) => s + v * x[i], 0) + 0.12 * randn();
+                  const norm2 = x.reduce((s, v) => s + v * v, 0) + 0.01;
+                  const eL = d - wL.reduce((s, v, i) => s + v * x[i], 0);
+                  const eN = d - wN.reduce((s, v, i) => s + v * x[i], 0);
+                  const eS = d - wS.reduce((s, v, i) => s + v * x[i], 0);
+                  for (let i = 0; i < 4; i++) {
+                    wL[i] += mu * eL * x[i];
+                    wN[i] += (0.25 / norm2) * eN * x[i];
+                    wS[i] += 0.015 * Math.sign(eS) * Math.sign(x[i]);
+                  }
+                  mseL[n] += Math.min(50, eL * eL) / trials;
+                  mseN[n] += Math.min(50, eN * eN) / trials;
+                  mseS[n] += Math.min(50, eS * eS) / trials;
+                }
+              }
+              clearBg();
+              const plotLog = (arr, color) => {
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                for (let n = 0; n < N; n++) {
+                  const px = 40 + (n / N) * 840;
+                  const db = Math.max(
+                    -25,
+                    Math.min(12, 10 * Math.log10(arr[n] + 1e-5)),
+                  );
+                  const py = 285 - ((db + 25) / 37) * 240;
+                  n === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+              };
+              plotLog(mseL, "#38bdf8");
+              plotLog(mseN, "#10b981");
+              plotLog(mseS, "#f59e0b");
+              ctx.font = "12px monospace";
+              ctx.fillStyle = "#38bdf8";
+              ctx.fillText("— Standard LMS", 50, 24);
+              ctx.fillStyle = "#10b981";
+              ctx.fillText("— Normalized LMS (NLMS)", 210, 24);
+              ctx.fillStyle = "#f59e0b";
+              ctx.fillText("— Sign-Sign LMS", 430, 24);
+              metrics.innerHTML = `<span class="metric-pill">Est. LMS Misadjustment M ≈ ${(mu * 2).toFixed(3)}</span><span class="metric-pill">Final NLMS MSE = ${mseN[N - 1].toFixed(4)}</span><span class="metric-pill">Final LMS MSE = ${mseL[N - 1].toFixed(4)}</span>`;
+            };
+            controls
+              .querySelectorAll("input, select")
+              .forEach((el) => (el.oninput = run));
+            document.getElementById("s-run").onclick = run;
+            run();
+          }
+
+          // --- SIM 6: FDAF Complexity Visualizer (Mod 3.3) ---
+          else if (type === "fdaf") {
+            controls.innerHTML = `
+      <div class="control-group"><label>Filter Length N = 2^k <span id="v-nf">1024</span></label><input id="s-nf" type="range" min="4" max="12" step="1" value="10"></div>
+    `;
+            const run = () => {
+              const k = parseInt(document.getElementById("s-nf").value);
+              const N = Math.pow(2, k);
+              document.getElementById("v-nf").textContent = N;
+              clearBg();
+              ctx.strokeStyle = "#334155";
+              ctx.beginPath();
+              ctx.moveTo(60, 280);
+              ctx.lineTo(860, 280);
+              ctx.moveTo(60, 30);
+              ctx.lineTo(60, 280);
+              ctx.stroke();
+              const ks = [4, 5, 6, 7, 8, 9, 10, 11, 12];
+              // Plot Time LMS (2N) vs FDAF (10 log2 N + 14)
+              const drawCurve = (fn, color, label, ly) => {
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ks.forEach((kv, idx) => {
+                  const nVal = Math.pow(2, kv);
+                  const ops = fn(nVal, kv);
+                  const px = 60 + (idx / (ks.length - 1)) * 780;
+                  const py = 280 - (Math.min(ops, 8500) / 8500) * 235;
+                  idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+                  if (kv === k) {
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(px, py);
+                  }
+                });
+                ctx.stroke();
+                ctx.fillStyle = color;
+                ctx.font = "13px monospace";
+                ctx.fillText(label, 80, ly);
+              };
+              drawCurve(
+                (n) => 2 * n,
+                "#f43f5e",
+                "Time-Domain LMS: 2N mults/sample",
+                45,
+              );
+              drawCurve(
+                (n, kv) => 10 * kv + 14,
+                "#10b981",
+                "Constrained FDAF (Overlap-Save): 10·log2(N) + 14",
+                68,
+              );
+              const tOps = 2 * N,
+                fOps = 10 * k + 14;
+              metrics.innerHTML = `<span class="metric-pill">Filter Order N = ${N}</span><span class="metric-pill">Time LMS: ${tOps} mults/sample</span><span class="metric-pill">FDAF: ${fOps} ops/sample</span><span class="metric-pill" style="color:#34d399">Speedup: ${(tOps / fOps).toFixed(1)}×</span>`;
+            };
+            document.getElementById("s-nf").oninput = run;
+            run();
+          }
+
+          // --- SIM 7: Orthogonal Projection & Gram-Schmidt (Mod 2.1, 4.1, 4.2, 4.3) ---
+          else if (type === "projection" || type === "gram_schmidt") {
+            const isGS = type === "gram_schmidt";
+            controls.innerHTML = isGS
+              ? `<div class="control-group"><label>Angle between x1 & x2 <span id="v-ang">40°</span></label><input id="s-ang" type="range" min="10" max="170" step="2" value="40"></div>`
+              : `<div class="control-group"><label>Desired Vector Angle θ <span id="v-ang">55°</span></label><input id="s-ang" type="range" min="10" max="170" step="2" value="55"></div>
+         <div class="control-group"><label>Candidate w0 Position <span id="v-w0">0.50</span></label><input id="s-w0" type="range" min="-1.5" max="2.5" step="0.05" value="0.50"></div>`;
+            const run = () => {
+              const deg = parseFloat(document.getElementById("s-ang").value);
+              document.getElementById("v-ang").textContent = deg + "°";
+              const rad = (deg * Math.PI) / 180;
+              const ox = 360,
+                oy = 250,
+                L = 190;
+              clearBg();
+              const arrow = (x1, y1, x2, y2, color, lbl) => {
+                ctx.strokeStyle = color;
+                ctx.fillStyle = color;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+                const a = Math.atan2(y2 - y1, x2 - x1);
+                ctx.beginPath();
+                ctx.moveTo(x2, y2);
+                ctx.lineTo(
+                  x2 - 10 * Math.cos(a - 0.35),
+                  y2 - 10 * Math.sin(a - 0.35),
+                );
+                ctx.lineTo(
+                  x2 - 10 * Math.cos(a + 0.35),
+                  y2 - 10 * Math.sin(a + 0.35),
+                );
+                ctx.closePath();
+                ctx.fill();
+                if (lbl) {
+                  ctx.font = "13px monospace";
+                  ctx.fillText(lbl, x2 + 8, y2 - 6);
+                }
+              };
+              // Subspace W axis
+              ctx.strokeStyle = "#334155";
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(80, oy);
+              ctx.lineTo(820, oy);
+              ctx.stroke();
+              const vx = L * Math.cos(rad),
+                vy = L * Math.sin(rad);
+              arrow(
+                ox,
+                oy,
+                ox + 170,
+                oy,
+                "#64748b",
+                isGS ? "x1 (q1 direction)" : "Subspace W",
+              );
+              arrow(
+                ox,
+                oy,
+                ox + vx,
+                oy - vy,
+                "#38bdf8",
+                isGS ? "x2" : "v (Desired d)",
+              );
+              arrow(
+                ox,
+                oy,
+                ox + vx,
+                oy,
+                "#10b981",
+                isGS ? "Proj(x2 onto q1)" : "ŵ = P_W(v)",
+              );
+              arrow(
+                ox + vx,
+                oy,
+                ox + vx,
+                oy - vy,
+                "#f43f5e",
+                isGS ? "q̃2 = x2 - Proj (⊥ q1)" : "e = v - ŵ (⊥ W)",
+              );
+
+              if (!isGS) {
+                const w0 = parseFloat(document.getElementById("s-w0").value);
+                document.getElementById("v-w0").textContent = w0.toFixed(2);
+                const w0x = w0 * 110;
+                arrow(ox + w0x, oy, ox + vx, oy - vy, "#f59e0b", "v - w0");
+                const eOpt = Math.abs(vy / 100),
+                  eCand = Math.hypot((vx - w0x) / 100, vy / 100);
+                metrics.innerHTML = `<span class="metric-pill">Min Error ||v - ŵ||² = ${(eOpt * eOpt).toFixed(2)}</span><span class="metric-pill" style="color:#fbbf24">Candidate ||v - w0||² = ${(eCand * eCand).toFixed(2)}</span><span class="metric-pill">Inner Product ⟨e, W⟩ = 0.00</span>`;
+              } else {
+                metrics.innerHTML = `<span class="metric-pill">⟨q̃2, q1⟩ = 0.00 (Strictly Orthogonal)</span><span class="metric-pill">||q̃2|| = ${Math.sin(rad).toFixed(3)} > 0</span>`;
+              }
+            };
+            controls
+              .querySelectorAll("input")
+              .forEach((el) => (el.oninput = run));
+            run();
+          }
+
+          // --- SIM 8: Stochastic Lattice & GAL (Mod 5.1 & 5.2) ---
+          else if (type === "lattice") {
+            controls.innerHTML = `
+      <div class="control-group"><label>True Reflection Coeff K_p <span id="v-kp">0.65</span></label><input id="s-kp" type="range" min="-0.85" max="0.85" step="0.05" value="0.65"></div>
+      <button class="btn btn-primary" id="s-run">↻ Re-run GAL</button>
+    `;
+            const run = () => {
+              const kTrue = parseFloat(document.getElementById("s-kp").value);
+              document.getElementById("v-kp").textContent = kTrue.toFixed(2);
+              const N = 260;
+              let x = new Array(N).fill(0),
+                K = 0,
+                D = 1.0,
+                kHist = [];
+              for (let n = 1; n < N; n++) {
+                x[n] =
+                  kTrue * x[n - 1] + Math.sqrt(1 - kTrue * kTrue) * randn();
+                const ef0 = x[n],
+                  eb0 = x[n - 1];
+                const ef1 = ef0 - K * eb0,
+                  eb1 = eb0 - K * ef0;
+                D = 0.96 * D + 0.04 * (ef0 * ef0 + eb0 * eb0);
+                K = K + (0.04 / (D + 0.01)) * (ef1 * eb0 + eb1 * ef0);
+                K = Math.max(-0.99, Math.min(0.99, K));
+                kHist.push(K);
+              }
+              clearBg();
+              // Left: GAL convergence
+              ctx.strokeStyle = "#334155";
+              ctx.beginPath();
+              ctx.moveTo(40, 160);
+              ctx.lineTo(540, 160);
+              ctx.stroke();
+              // Stability bounds ±1
+              ctx.setLineDash([4, 4]);
+              ctx.strokeStyle = "#ef4444";
+              ctx.beginPath();
+              ctx.moveTo(40, 40);
+              ctx.lineTo(540, 40);
+              ctx.moveTo(40, 280);
+              ctx.lineTo(540, 280);
+              ctx.stroke();
+              // True K line
+              ctx.strokeStyle = "#22c55e";
+              const ty = 160 - kTrue * 120;
+              ctx.beginPath();
+              ctx.moveTo(40, ty);
+              ctx.lineTo(540, ty);
+              ctx.stroke();
+              ctx.setLineDash([]);
+              // GAL trace
+              ctx.strokeStyle = "#38bdf8";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              kHist.forEach((kv, i) => {
+                const px = 40 + (i / kHist.length) * 500;
+                const py = 160 - kv * 120;
+                i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+              });
+              ctx.stroke();
+              ctx.fillStyle = "#e2e8f0";
+              ctx.font = "12px monospace";
+              ctx.fillText("GAL Tracking K_p[n] (|K_p| < 1 Corridor)", 45, 22);
+
+              // Right: Unit Circle (Minimum Phase Proof)
+              const ucx = 730,
+                ucy = 160,
+                R = 100;
+              ctx.strokeStyle = "#64748b";
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.arc(ucx, ucy, R, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.moveTo(ucx - 120, ucy);
+              ctx.lineTo(ucx + 120, ucy);
+              ctx.moveTo(ucx, ucy - 120);
+              ctx.lineTo(ucx, ucy + 120);
+              ctx.stroke();
+              // Pole at z = K
+              const px = ucx + K * R;
+              ctx.strokeStyle = "#facc15";
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(px - 6, ucy - 6);
+              ctx.lineTo(px + 6, ucy + 6);
+              ctx.moveTo(px + 6, ucy - 6);
+              ctx.lineTo(px - 6, ucy + 6);
+              ctx.stroke();
+              ctx.fillStyle = "#facc15";
+              ctx.fillText("AR Pole (Inside |z|=1)", 655, 25);
+              metrics.innerHTML = `<span class="metric-pill">True K_p = ${kTrue.toFixed(2)}</span><span class="metric-pill">GAL Estimate = ${K.toFixed(3)}</span><span class="metric-pill" style="color:#34d399">Minimum-Phase Stable (|q| = ${Math.abs(K).toFixed(2)} < 1)</span>`;
+            };
+            document.getElementById("s-kp").oninput = run;
+            document.getElementById("s-run").onclick = run;
+            run();
+          }
+
+          // --- SIM 9: RLS vs LMS & Forgetting Factor (Mod 6.1) ---
+          else if (type === "rls") {
+            controls.innerHTML = `
+      <div class="control-group"><label>Forgetting Factor λ <span id="v-lam">0.98</span></label><input id="s-lam" type="range" min="0.90" max="1.00" step="0.01" value="0.98"></div>
+      <div class="control-group"><label>Input Coloring (χ) <span id="v-rchi">High</span></label><select id="s-rchi"><option value="0.88">High Coloring (χ ≈ 100)</option><option value="0.0">White Input (χ = 1)</option></select></div>
+      <button class="btn btn-primary" id="s-run">↻ Re-run</button>
+    `;
+            const run = () => {
+              const lam = parseFloat(document.getElementById("s-lam").value);
+              const a = parseFloat(document.getElementById("s-rchi").value);
+              document.getElementById("v-lam").textContent = lam.toFixed(2);
+              document.getElementById("v-rchi").textContent =
+                a > 0 ? "High (χ≈100)" : "White (χ=1)";
+              const N = 140,
+                h = [0.85, -0.55];
+              let wL = [0, 0],
+                wR = [0, 0],
+                P = [
+                  [100, 0],
+                  [0, 100],
+                ];
+              let xPrev = 0,
+                x = [0, 0],
+                eL = [],
+                eR = [];
+              for (let n = 0; n < N; n++) {
+                const xn = a * xPrev + Math.sqrt(1 - a * a) * randn();
+                xPrev = xn;
+                x = [xn, x[0]];
+                const d = h[0] * x[0] + h[1] * x[1] + 0.08 * randn();
+                // LMS
+                const errL = d - (wL[0] * x[0] + wL[1] * x[1]);
+                wL[0] += 0.04 * errL * x[0];
+                wL[1] += 0.04 * errL * x[1];
+                eL.push(errL * errL);
+                // RLS (2x2)
+                const xi = d - (wR[0] * x[0] + wR[1] * x[1]);
+                const Px0 = P[0][0] * x[0] + P[0][1] * x[1];
+                const Px1 = P[1][0] * x[0] + P[1][1] * x[1];
+                const den = lam + x[0] * Px0 + x[1] * Px1;
+                const k0 = Px0 / den,
+                  k1 = Px1 / den;
+                wR[0] += k0 * xi;
+                wR[1] += k1 * xi;
+                const nP = [
+                  [(P[0][0] - k0 * Px0) / lam, (P[0][1] - k0 * Px1) / lam],
+                  [(P[1][0] - k1 * Px0) / lam, (P[1][1] - k1 * Px1) / lam],
+                ];
+                P = nP;
+                eR.push(xi * xi);
+              }
+              clearBg();
+              // Left: Exponential weight profile
+              ctx.fillStyle = "#e2e8f0";
+              ctx.font = "12px monospace";
+              ctx.fillText("Forgetting Profile β(n,i) = λ^(n-i)", 40, 22);
+              ctx.strokeStyle = "#a855f7";
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              for (let i = 0; i <= 80; i++) {
+                const px = 40 + (i / 80) * 320;
+                const py = 275 - Math.pow(lam, 80 - i) * 210;
+                i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+              }
+              ctx.stroke();
+
+              // Right: RLS vs LMS learning curve
+              ctx.fillStyle = "#38bdf8";
+              ctx.fillText("— RLS (Converges in ~2N)", 420, 22);
+              ctx.fillStyle = "#f97316";
+              ctx.fillText("— LMS (Slow under high χ)", 640, 22);
+              const plotE = (arr, col) => {
+                ctx.strokeStyle = col;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                for (let n = 0; n < N; n++) {
+                  const px = 420 + (n / N) * 450;
+                  const db = Math.max(
+                    -28,
+                    Math.min(8, 10 * Math.log10(arr[n] + 1e-5)),
+                  );
+                  const py = 275 - ((db + 28) / 36) * 225;
+                  n === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+              };
+              plotE(eL, "#f97316");
+              plotE(eR, "#38bdf8");
+              const neff =
+                lam === 1
+                  ? "∞ (Stationary)"
+                  : Math.round(1 / (1 - lam)) + " samples";
+              metrics.innerHTML = `<span class="metric-pill">Effective Memory N_eff = ${neff}</span><span class="metric-pill">RLS w: [${wR[0].toFixed(2)}, ${wR[1].toFixed(2)}]</span><span class="metric-pill">True h: [0.85, -0.55]</span>`;
+            };
+            controls
+              .querySelectorAll("input, select")
+              .forEach((el) => (el.oninput = run));
+            document.getElementById("s-run").onclick = run;
+            run();
+          }
+
+          // --- SIM 10: Givens Rotation Annihilator (Mod 6.2) ---
+          else if (type === "givens") {
+            controls.innerHTML = `
+      <div class="control-group"><label>Stored Diagonal r_ii <span id="v-rii">3.0</span></label><input id="s-rii" type="range" min="0.5" max="5.0" step="0.1" value="3.0"></div>
+      <div class="control-group"><label>Incoming Sample x_i <span id="v-xi">4.0</span></label><input id="s-xi" type="range" min="-5.0" max="5.0" step="0.1" value="4.0"></div>
+    `;
+            const run = () => {
+              const r = parseFloat(document.getElementById("s-rii").value);
+              const x = parseFloat(document.getElementById("s-xi").value);
+              document.getElementById("v-rii").textContent = r.toFixed(1);
+              document.getElementById("v-xi").textContent = x.toFixed(1);
+              const rNew = Math.hypot(r, x);
+              const c = r / rNew,
+                s = x / rNew;
+              const ox = 450,
+                oy = 165,
+                sc = 24;
+              clearBg();
+              ctx.strokeStyle = "#334155";
+              ctx.beginPath();
+              ctx.moveTo(200, oy);
+              ctx.lineTo(700, oy);
+              ctx.moveTo(ox, 20);
+              ctx.lineTo(ox, 300);
+              ctx.stroke();
+              // Circle of constant Euclidean norm
+              ctx.setLineDash([4, 4]);
+              ctx.strokeStyle = "#475569";
+              ctx.beginPath();
+              ctx.arc(ox, oy, rNew * sc, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.setLineDash([]);
+              // Original vector [r, x]
+              ctx.strokeStyle = "#38bdf8";
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(ox, oy);
+              ctx.lineTo(ox + r * sc, oy - x * sc);
+              ctx.stroke();
+              ctx.fillStyle = "#38bdf8";
+              ctx.font = "13px monospace";
+              ctx.fillText(
+                `Input [r_ii, x_i] = [${r.toFixed(1)}, ${x.toFixed(1)}]`,
+                ox + r * sc + 10,
+                oy - x * sc,
+              );
+              // Rotated vector [r', 0]
+              ctx.strokeStyle = "#10b981";
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(ox, oy);
+              ctx.lineTo(ox + rNew * sc, oy);
+              ctx.stroke();
+              ctx.fillStyle = "#10b981";
+              ctx.fillText(
+                `Rotated [r'_ii, 0] = [${rNew.toFixed(2)}, 0.00]`,
+                ox + rNew * sc + 10,
+                oy + 18,
+              );
+              metrics.innerHTML = `<span class="metric-pill">cos θ (c) = ${c.toFixed(3)}</span><span class="metric-pill">sin θ (s) = ${s.toFixed(3)}</span><span class="metric-pill">r'_ii = √(r²+x²) = ${rNew.toFixed(2)}</span><span class="metric-pill" style="color:#34d399">x_i Annihilated → 0.00</span>`;
+            };
+            controls
+              .querySelectorAll("input")
+              .forEach((el) => (el.oninput = run));
+            run();
+          }
+        }
+
+        // Initialize on load
+        // Initialize on load
+        window.addEventListener("DOMContentLoaded", () => {
+          loadTopic(flatTopics[0].id);
+        });
+        window.addEventListener("load", () => {
+          renderMath();
+        });
+      </script>
+    </body>
+  </html>
+</html>
